@@ -1,5 +1,7 @@
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
+import { About } from "@/components/landing/about";
+import { Build } from "@/components/landing/build";
 import { Impulsa } from "@/components/landing/impulsa";
 import { FeaturesTabs } from "@/components/landing/features-tabs";
 import { Benefits } from "@/components/landing/benefits";
@@ -16,6 +18,8 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <About />
+        <Build />
         <Impulsa />
         <FeaturesTabs />
         <Benefits />

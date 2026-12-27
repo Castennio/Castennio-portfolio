@@ -16,14 +16,16 @@ export const navLinks = [
 ] as const;
 
 export const heroContent = {
-  title: "Tu negocio merece más que un Excel y un grupo de WhatsApp",
+  titleStart: "Creamos tecnología que ",
+  titleHighlight1: "impulsa",
+  titleHighlight2: "negocios",
   subtitle:
-    "Desarrollamos plataformas web donde gestionas tus productos, categorías e imágenes, y compartes un catálogo profesional con tus clientes.",
-  cta: "Hablemos por WhatsApp",
-  secondaryCta: "Ver cómo funciona",
-  dashboardImage: "/images/projects/kb-admin-1.png",
-  dashboardMobileImage: "/images/projects/kb-admin-mobile-1.png",
-  dashboardImageAlt: "Panel administrable de KingBrake — gestión de productos",
+    "Desarrollamos plataformas digitales para organizar procesos, conectar operaciones y mejorar la gestión de tu empresa.",
+  cta: "Agenda una consulta gratuita",
+  secondaryCta: "Ver proyectos",
+  backgroundImage: "/images/hero-castennio.png",
+  mockupImage: "/images/hero-complemento.png",
+  mockupImageAlt: "Panel administrable y catálogo digital desarrollados por Castennio",
 } as const;
 
 export type FeatureTab = {
@@ -242,3 +244,103 @@ export const footerContent = {
   },
   copyright: `© ${new Date().getFullYear()} Castennio. Todos los derechos reservados.`,
 } as const;
+
+export const aboutContent = {
+  titleStrong: "Tu negocio necesita más que tecnología. ",
+  titleRegular: "Necesita una dirección.",
+  paragraphs: [
+    "Muchos negocios saben que necesitan mejorar, pero no siempre tienen claro qué tecnología implementar ni por dónde empezar. En ocasiones, terminan invirtiendo en herramientas que no resuelven sus problemas o que pronto dejan de ser suficientes.",
+    "En Castennio entendemos cómo funciona tu negocio y te orientamos para construir soluciones tecnológicas a su medida. Desarrollamos plataformas que evolucionan contigo, incorporando nuevas funcionalidades, automatizaciones e inteligencia artificial según tus necesidades.",
+  ],
+  highlight:
+    "No se trata de desarrollar por desarrollar, sino de construir lo que tu negocio realmente necesita.",
+  cta: "Conocer a Castennio",
+  ctaHref: "/equipo",
+  image: "/images/nosotros-castennio.png",
+  imageAlt: "Equipo de Castennio desarrollando plataformas a medida",
+} as const;
+
+export type BuildStage = {
+  badge: string;
+  title: string;
+  description: string;
+  includes: string;
+  price: string;
+  priceNote?: string;
+  image: string;
+  imageAlt: string;
+};
+
+export const buildContent = {
+  titleRegular: "Lo que",
+  titleStrong: " construimos",
+  subtitle:
+    "Desarrollamos soluciones tecnológicas por etapas. Puedes comenzar con lo que necesitas hoy, contratar cada etapa por separado o avanzar con Castennio en un proceso de crecimiento tecnológico. No necesitas invertir en todo desde el principio.",
+  cta: "Pedir propuesta",
+  helperStrong: "¿No sabes cuál elegir?",
+  helperText: " Descubre qué solución se adapta mejor a las necesidades de tu negocio. ",
+  helperCta: "Responder unas preguntas →",
+  // TODO: apuntar al cuestionario público cuando exista
+  helperHref: siteConfig.whatsappUrl,
+} as const;
+
+export const buildStages: BuildStage[] = [
+  {
+    badge: "ETAPA 01",
+    title: "CMS y plataforma web",
+    description:
+      "Organiza la información de tu negocio en una plataforma propia. Administra productos, categorías, imágenes y contenido desde un panel diseñado para tu forma de trabajar.",
+    includes:
+      "Incluye: sitio web, catálogo digital, panel administrativo y gestión de contenido.",
+    price: "Desde S/ 2,420 + IGV - varía según complejidad",
+    image: "/images/construimos-cms.png",
+    imageAlt: "Panel administrativo de productos en una laptop",
+  },
+  {
+    badge: "ETAPA 02",
+    title: "Conexión comercial",
+    description:
+      "Convierte tu plataforma en un canal de ventas. Facilita las compras, los pagos, las consultas y las solicitudes de cotización para conectar tu negocio con sus clientes.",
+    includes:
+      "Incluye: carrito de compras, pasarela de pagos, WhatsApp, formularios y gestión de prospectos.",
+    price: "Desde S/ 1,120 + IGV",
+    priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
+    image: "/images/construimos-conexion-comercial.png",
+    imageAlt: "Tienda en línea y checkout móvil con pasarela de pagos",
+  },
+  {
+    badge: "ETAPA 03",
+    title: "Automatización empresarial",
+    description:
+      "Reduce tareas repetitivas y optimiza la gestión de tu negocio. Conectamos tus herramientas y automatizamos procesos para que la información fluya y tu equipo pueda enfocarse en lo importante.",
+    includes:
+      "Incluye: notificaciones automáticas, seguimiento de prospectos, flujos de trabajo e integraciones con otras plataformas.",
+    price: "Desde S/ 420 + IGV - varía según complejidad",
+    image: "/images/construimos-automatizacion.png",
+    imageAlt: "Panel de automatizaciones y flujos de trabajo en una laptop",
+  },
+  {
+    badge: "ETAPA 04",
+    title: "Inteligencia artificial empresarial",
+    description:
+      "Incorpora asistentes inteligentes que consultan la información de tu negocio, ayudan a tus clientes y facilitan el trabajo de tu equipo. Aprovecha la IA para brindar respuestas y agilizar tareas.",
+    includes:
+      "Incluye: asistentes de atención, búsqueda inteligente de productos y herramientas de apoyo para trabajadores.",
+    price: "Desde S/ 1,320 + IGV",
+    priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
+    image: "/images/construimos-ia.png",
+    imageAlt: "Asistente de IA consultando el catálogo del negocio en laptop y móvil",
+  },
+  {
+    badge: "ETAPA 05",
+    title: "Analítica empresarial",
+    description:
+      "Transforma los datos de tu negocio en información útil para tomar mejores decisiones. Analiza tus ventas, consultas y comportamiento de tus clientes para identificar oportunidades de crecimiento.",
+    includes:
+      "Incluye: dashboards ejecutivos, indicadores comerciales, analítica web y reportes personalizados.",
+    price: "Desde S/ 900 + IGV",
+    priceNote: "Desde S/ 300 + IGV si ya implementaste etapas anteriores.",
+    image: "/images/construimos-analitica.png",
+    imageAlt: "Dashboard de analítica ejecutiva en una laptop",
+  },
+];
