@@ -2,11 +2,9 @@ import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
 import { About } from "@/components/landing/about";
 import { Build } from "@/components/landing/build";
-import { Impulsa } from "@/components/landing/impulsa";
-import { FeaturesTabs } from "@/components/landing/features-tabs";
-import { Benefits } from "@/components/landing/benefits";
 import { Process } from "@/components/landing/process";
 import { Projects } from "@/components/landing/projects";
+import { Guides } from "@/components/landing/guides";
 import { Testimonial } from "@/components/landing/testimonial";
 import { FAQ } from "@/components/landing/faq";
 import { CTA } from "@/components/landing/cta";
@@ -20,11 +18,9 @@ export default function Home() {
         <Hero />
         <About />
         <Build />
-        <Impulsa />
-        <FeaturesTabs />
-        <Benefits />
         <Process />
         <Projects />
+        <Guides />
         <Testimonial />
         <FAQ />
         <CTA />

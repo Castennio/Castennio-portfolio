@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { FileText, ScrollText, Monitor, LogOut, Menu } from 'lucide-react';
+import { FileText, ScrollText, Monitor, BookOpen, LogOut, Menu } from 'lucide-react';
 import { logoutAction } from '@/app/actions/auth';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { label: 'Cotización', href: '/admin/cotizacion', icon: FileText },
   { label: 'Contrato', href: '/admin/contrato', icon: ScrollText },
   { label: 'Portal', href: '/admin/portal', icon: Monitor },
+  { label: 'Guías', href: '/admin/guias', icon: BookOpen },
 ];
 
 function SidebarContent({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
