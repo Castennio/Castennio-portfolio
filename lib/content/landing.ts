@@ -7,12 +7,14 @@ export const siteConfig = {
   contactEmail: "f4r3ver@gmail.com",
 } as const;
 
+// Rutas absolutas con ancla ("/#x") para que el menú también funcione
+// desde /etapas, /guias y /equipo, no sólo dentro del landing.
 export const navLinks = [
-  { label: "Funcionalidades", href: "#funcionalidades" },
-  { label: "Beneficios", href: "#beneficios" },
-  { label: "Proceso", href: "#proceso" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Soluciones", href: "/#construimos" },
+  { label: "Proceso", href: "/#proceso" },
+  { label: "Proyectos", href: "/#proyectos" },
+  { label: "Guías", href: "/guias" },
+  { label: "FAQ", href: "/#faq" },
 ] as const;
 
 export const heroContent = {
@@ -24,7 +26,7 @@ export const heroContent = {
   cta: "Agenda una consulta gratuita",
   secondaryCta: "Ver proyectos",
   backgroundImage: "/images/hero-castennio.png",
-  mockupImage: "/images/hero-complemento.png",
+  mockupImage: "/images/hero-complementario.png",
   mockupImageAlt: "Panel administrable y catálogo digital desarrollados por Castennio",
 } as const;
 
@@ -90,46 +92,97 @@ export const benefits: Benefit[] = [
 export type ProcessStep = {
   number: string;
   title: string;
-  description: string;
+  yourPart: string[];
+  youGet: string[];
 };
+
+export const processContent = {
+  titleRegular: "Cómo trabajamos ",
+  titleStrong: "contigo",
+  subtitle:
+    "Un proceso claro, con comunicación constante y decisiones compartidas en cada etapa.",
+  yourPartLabel: "Por tu parte",
+  youGetLabel: "Recibes",
+} as const;
 
 export const processSteps: ProcessStep[] = [
   {
-    number: "01",
-    title: "Conversamos sobre tu negocio",
-    description:
-      "Entendemos qué vendes, cómo trabajas hoy y qué necesitas gestionar. Sin lenguaje técnico, en una llamada o reunión corta.",
+    number: "1",
+    title: "Antes de desarrollar",
+    yourPart: [
+      "Compartir información sobre tu negocio y sus procesos.",
+      "Revisar y aprobar la propuesta y el diseño.",
+      "Facilitar los materiales y datos necesarios.",
+    ],
+    youGet: [
+      "Una propuesta con alcance, cronograma y presupuesto.",
+      "Una planificación de las funcionalidades.",
+      "Un prototipo en Figma cuando el proyecto lo requiere.",
+    ],
   },
   {
-    number: "02",
-    title: "Diseñamos tu plataforma",
-    description:
-      "Creamos la estructura y el diseño adaptados a tu tipo de negocio. Te mostramos cómo se verá antes de construirla.",
+    number: "2",
+    title: "Mientras construimos",
+    yourPart: [
+      "Participar en las reuniones y revisar los avances.",
+      "Compartir observaciones y aprobar las funcionalidades.",
+      "Realizar las gestiones y validaciones que correspondan a tu negocio.",
+    ],
+    youGet: [
+      "Avances funcionales durante el desarrollo.",
+      "Oportunidades para revisar y validar el producto.",
+      "Una solución construida según el alcance acordado.",
+    ],
   },
   {
-    number: "03",
-    title: "Desarrollamos y entregamos",
-    description:
-      "Construimos tu plataforma, la probamos contigo y te enseñamos a usarla. Queda lista para que la administres tú mismo.",
-  },
-  {
-    number: "04",
-    title: "Te acompañamos después",
-    description:
-      "No te dejamos solo. Si tienes dudas o necesitas ajustes, estamos disponibles. Tu plataforma crece contigo.",
+    number: "3",
+    title: "Después de finalizar el proyecto",
+    // TODO: en Figma este "Por tu parte" repite el "Recibes" de la etapa 2 (nodo 30:15). Falta el copy real.
+    yourPart: [
+      "Avances funcionales durante el desarrollo.",
+      "Oportunidades para revisar y validar el producto.",
+      "Una solución construida según el alcance acordado.",
+    ],
+    youGet: [
+      "La solución finalizada y publicada, según el alcance.",
+      "Orientación para utilizar sus funcionalidades.",
+      "14 días de mantenimiento gratuito.",
+    ],
   },
 ];
 
 export type Project = {
   client: string;
-  url: string;
+  /** Ausente mientras el proyecto no esté publicado. */
+  url?: string;
   type: string;
+  /** Badge opcional, p. ej. "En desarrollo". */
+  status?: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  /** Ausente mientras no haya captura del proyecto. */
+  image?: string;
+  imageAlt?: string;
 };
 
+export const projectsContent = {
+  // Figma dice "Proyectos desarrollado a"; corregida la concordancia.
+  titleRegular: "Proyectos desarrollados a",
+  titleStrong: " nuestros clientes",
+  cta: "Ver proyecto",
+  independentCta: "Ver también los proyectos que desarrollamos de forma independiente",
+  independentHref: "/equipo",
+} as const;
+
 export const projects: Project[] = [
+  {
+    client: "Iglesia Cristiana Internacional Lima",
+    url: "https://limaicc.org",
+    type: "Sitio web institucional",
+    description:
+      "Sitio web para comunidad de iglesias en Lima con gestión de sedes, eventos, ministerios, estudios bíblicos y sistema de reservas con login.",
+    image: "/images/projects/licc-cliente-1.png",
+    imageAlt: "ICI Lima — Sitio web institucional de comunidad de iglesias",
+  },
   {
     client: "KingBrake",
     url: "https://kingbrake.com",
@@ -140,33 +193,23 @@ export const projects: Project[] = [
     imageAlt: "KingBrake — Sitio web y catálogo de sistemas de frenado",
   },
   {
-    client: "Ciruplástica - Dr. Manuel Sinchi",
-    url: "https://drmanuelsinchi.com",
-    type: "Sitio web + CMS administrable",
+    client: "Rideli Orgánico",
+    type: "Tienda online + catálogo semanal",
+    status: "En desarrollo",
+    // TODO: añadir url cuando Rideli salga a producción.
     description:
-      "Plataforma para cirujano plástico en Miraflores con catálogo de procedimientos, casos reales, agendamiento de citas y panel de administración de contenido.",
-    image: "/images/projects/drmanuelsinchi.png",
-    imageAlt: "Ciruplástica - Sitio web del Dr. Manuel Sinchi",
-  },
-  {
-    client: "VerifiCARLO",
-    url: "https://verificarlo.com",
-    type: "Plataforma web + blog administrable",
-    description:
-      "Plataforma de verificación vehicular con consulta de placas, blog con artículos por categoría, newsletter y panel de administración completo.",
-    image: "/images/projects/v-cliente-1.png",
-    imageAlt: "VerifiCARLO — Plataforma de verificación vehicular",
-  },
-  {
-    client: "Iglesia Cristiana Internacional Lima",
-    url: "https://limaicc.org",
-    type: "Sitio web institucional",
-    description:
-      "Sitio web para comunidad de iglesias en Lima con gestión de sedes, eventos, ministerios, estudios bíblicos y sistema de reservas con login.",
-    image: "/images/projects/licc-cliente-1.png",
-    imageAlt: "ICI Lima — Sitio web institucional de comunidad de iglesias",
+      "Plataforma de venta de verduras orgánicas con catálogo semanal, carrito de compras, cuentas de cliente, reseñas y blog. Incluye contacto directo por WhatsApp.",
+    image: "/images/projects/rideli.png",
+    imageAlt: "Rideli Orgánico — Tienda de verduras orgánicas con catálogo semanal",
   },
 ];
+
+export const guidesContent = {
+  titleRegular: "Guías para ",
+  titleStrong: "emprendedores",
+  cta: "Leer la guía",
+  allCta: "Ver todas las guías",
+} as const;
 
 export type Testimonial = {
   quote: string;
@@ -183,34 +226,49 @@ export type FAQItem = {
 
 export const faqItems: FAQItem[] = [
   {
-    question: "¿Cuánto tiempo toma tener mi plataforma lista?",
+    question: "¿Tengo que contratar las cinco etapas?",
     answer:
-      "Depende de la complejidad, pero la mayoría de plataformas las entregamos en 2 a 4 semanas. Te damos una fecha estimada desde la primera conversación.",
+      "No. Cada etapa funciona por su cuenta y puedes quedarte en la que necesitas hoy. La mayoría empieza con la primera y decide más adelante si avanza. No firmas nada que te obligue a seguir con las siguientes.",
   },
   {
-    question: "¿Puedo actualizar los productos yo mismo?",
+    question: "¿Puedo empezar por la etapa que quiera o tengo que seguir el orden?",
     answer:
-      "Sí, esa es la idea. Te entregamos un panel administrable donde tú mismo agregas, editas o eliminas productos, categorías e imágenes. Sin necesidad de saber programar.",
+      "Puedes empezar por la que te resuelva el problema de hoy. El orden existe porque unas se apoyan en otras: el carrito necesita un catálogo que administrar y la analítica necesita datos que medir. Si ya tienes una plataforma funcionando, conversemos antes: en algunos casos se puede construir sobre lo que ya tienes.",
+  },
+  {
+    question: "Si solo contrato la primera etapa, ¿me queda el trabajo a medias?",
+    answer:
+      "No. La etapa 01 se entrega terminada y publicada: tu sitio, tu catálogo y tu panel funcionando. Las etapas siguientes agregan capacidades nuevas, no completan algo que haya quedado pendiente.",
+  },
+  {
+    question: "¿Por qué una etapa me cuesta menos si ya contraté la anterior?",
+    answer:
+      "Porque buena parte del trabajo ya está hecha y no hay que repetirla. Si tu plataforma ya está con nosotros, no toca levantar de nuevo la base, el panel ni la estructura de la información: se construye encima. Por eso la conexión comercial pasa de S/ 1,120 a S/ 620 + IGV cuando ya tienes la etapa 01.",
+  },
+  {
+    question: "¿Qué incluye el precio \"desde\" y qué hace que suba?",
+    answer:
+      "El \"desde\" cubre el alcance base de esa etapa, con las funcionalidades que aparecen listadas. Sube cuando tu negocio necesita más: muchas categorías con reglas distintas, integraciones con sistemas que ya usas o flujos que se salen de lo estándar. Antes de empezar recibes una propuesta con el alcance y el precio cerrado, sin costo.",
+  },
+  {
+    question: "¿Cuánto tiempo toma tener mi plataforma lista?",
+    answer:
+      "Depende del alcance, pero la mayoría se entrega en 2 a 4 semanas. La fecha estimada va en la propuesta, antes de que empieces a pagar. Durante el desarrollo ves avances funcionales y los validas, no esperas a ciegas hasta el final.",
+  },
+  {
+    question: "¿Puedo actualizar el contenido yo mismo?",
+    answer:
+      "Sí, para eso se entrega el panel. Agregas, editas o eliminas productos, categorías, imágenes y contenido sin tocar código ni depender de nosotros. Al entregar te enseñamos a usarlo.",
   },
   {
     question: "¿Qué pasa si necesito cambios después de la entrega?",
     answer:
-      "Te acompañamos después del lanzamiento. Si necesitas ajustes menores o tienes dudas, estamos disponibles. Para funcionalidades nuevas, conversamos y te damos un presupuesto.",
-  },
-  {
-    question: "¿Mis clientes necesitan instalar algo para ver el catálogo?",
-    answer:
-      "No. El catálogo es una página web que se abre desde cualquier navegador. Solo compartes el enlace por WhatsApp, redes sociales o donde prefieras.",
+      "Tienes 14 días de mantenimiento gratuito para ajustes y dudas. Después seguimos disponibles: los arreglos menores los vemos sobre la marcha y las funcionalidades nuevas se cotizan aparte, con su propio alcance y precio.",
   },
   {
     question: "¿Incluye hosting y dominio?",
     answer:
-      "Sí, nos encargamos de que tu plataforma esté en línea. El hosting está incluido en el servicio y te ayudamos con la configuración del dominio.",
-  },
-  {
-    question: "¿Puedo ver un ejemplo antes de decidirme?",
-    answer:
-      "Sí, puedes ver proyectos como KingBrake, VerifiCARLO o ICI Lima en la sección de proyectos. Escríbenos y te compartimos más detalles.",
+      "El hosting está incluido y nos encargamos de que tu plataforma esté en línea. El dominio lo compras tú por tu cuenta y nosotros lo conectamos a la plataforma, así queda registrado a tu nombre. Si no sabes cómo hacerlo, te guiamos en la compra.",
   },
 ];
 
@@ -224,25 +282,31 @@ export const ctaContent = {
 } as const;
 
 export const footerContent = {
-  description: "Desarrollo de plataformas web administrables para pequeñas y medianas empresas en Perú.",
+  description:
+    "Plataformas digitales a medida para pequeñas y medianas empresas en Perú. Las construimos por etapas, para que empieces por lo que necesitas hoy.",
+  whatsappLabel: "WhatsApp +51 998 162 677",
   links: {
-    servicios: [
-      { label: "Catálogos digitales", href: "#funcionalidades" },
-      { label: "Plataformas administrables", href: "#funcionalidades" },
-      { label: "Sitios web a medida", href: "#funcionalidades" },
-    ],
     empresa: [
-      { label: "Proceso de trabajo", href: "#proceso" },
-      { label: "Proyectos", href: "#proyectos" },
-      { label: "Preguntas frecuentes", href: "#faq" },
+      { label: "Quiénes somos", href: "/#nosotros" },
+      { label: "El equipo", href: "/equipo" },
+      { label: "Proyectos", href: "/#proyectos" },
+    ],
+    soluciones: [
+      { label: "Las cinco etapas", href: "/#construimos" },
+      { label: "CMS y plataforma web", href: "/etapas/cms-y-plataforma-web" },
+      { label: "Cómo trabajamos", href: "/#proceso" },
+    ],
+    recursos: [
+      { label: "Guías para emprendedores", href: "/guias" },
+      { label: "Preguntas frecuentes", href: "/#faq" },
     ],
   },
   social: {
-    instagram: "#",
-    linkedin: "#",
-    whatsapp: "https://wa.me/51998162677",
+    instagram: "https://instagram.com/castennio",
+    linkedin: "https://www.linkedin.com/company/115839176/",
   },
-  copyright: `© ${new Date().getFullYear()} Castennio. Todos los derechos reservados.`,
+  copyright: `© ${new Date().getFullYear()} Castennio · Lima, Perú`,
+  tagline: "Creamos tecnología que impulsa negocios.",
 } as const;
 
 export const aboutContent = {
@@ -261,6 +325,8 @@ export const aboutContent = {
 } as const;
 
 export type BuildStage = {
+  /** Presente sólo en etapas con página de detalle propia (/etapas/<slug>). */
+  slug?: string;
   badge: string;
   title: string;
   description: string;
@@ -277,15 +343,16 @@ export const buildContent = {
   subtitle:
     "Desarrollamos soluciones tecnológicas por etapas. Puedes comenzar con lo que necesitas hoy, contratar cada etapa por separado o avanzar con Castennio en un proceso de crecimiento tecnológico. No necesitas invertir en todo desde el principio.",
   cta: "Pedir propuesta",
+  detailCta: "Ver en detalle qué incluye",
   helperStrong: "¿No sabes cuál elegir?",
   helperText: " Descubre qué solución se adapta mejor a las necesidades de tu negocio. ",
   helperCta: "Responder unas preguntas →",
-  // TODO: apuntar al cuestionario público cuando exista
-  helperHref: siteConfig.whatsappUrl,
+  helperHref: "/diagnostico",
 } as const;
 
 export const buildStages: BuildStage[] = [
   {
+    slug: "cms-y-plataforma-web",
     badge: "ETAPA 01",
     title: "CMS y plataforma web",
     description:

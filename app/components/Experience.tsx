@@ -16,15 +16,15 @@ const teamMembers = [
         title: "INK BUSINESS - Finanzas personales con escritura natural",
         description:
           "Aplicación de finanzas personales que transforma la forma tradicional de registrar ingresos y gastos, por medio de la detección de dibujos.",
-        image: "/images/projects/placeholder-1.png",
+        image: "/images/projects/hackathon-inkbusiness.png",
         technologies: ["React", "Next.js", "TypeScript", "Tailwind"],
         link: "https://ink-business.vercel.app",
       },
       {
-        title: "Proyecto clínica - Dr. Cirujano",
+        title: "Ciruplástica - Dr. Manuel Sinchi",
         description:
           "Landing Page + Panel administrativo + Gestión de reservas (Google Calendar) + Catálogo de servicios + Reportes + CMS de Blogs",
-        image: "/images/projects/placeholder-2.png",
+        image: "/images/projects/drmanuelsinchi.png",
         technologies: ["React", "Next.js", "TypeScript", "Tailwind"],
         link: "https://drmanuelsinchi.com",
       },
@@ -32,19 +32,11 @@ const teamMembers = [
         title: "VERIFICARLO - Revisión de autos de segunda",
         description:
           "Landing Page + Panel administrativo + Gestión de inspecciones + Catálogo de servicios + Mensajes al correo + CMS de Blogs",
-        image: "/images/projects/placeholder-3.png",
+        image: "/images/projects/v-cliente-1.png",
         technologies: ["React", "Next.js", "TypeScript", "Tailwind"],
         link: "https://verificarlo.com",
       },
     ],
-  },
-  {
-    id: "josue",
-    name: "Josue",
-    role: "Desarrollo",
-    image: "/images/pixel-art/josue.png",
-    bio: "Desarrollador fullstack con experiencia en tecnologías modernas. Apasionado por crear soluciones innovadoras y de alta calidad.",
-    projects: [],
   },
 ];
 
@@ -76,11 +68,11 @@ export default function Experience() {
           <p className="text-xs text-muted-foreground tracking-widest uppercase mb-4">
             Portafolio
           </p>
-          <h2 className="font-serif text-4xl md:text-5xl tracking-tight">
+          <h2 className="text-section">
             Nuestras experiencias
           </h2>
           <p className="text-muted-foreground text-sm mt-4 max-w-xl mx-auto">
-            Proyectos destacados de nuestro equipo antes de formar Castennio
+            Proyectos que el equipo desarrolló de forma independiente, fuera de Castennio
           </p>
         </div>
 
@@ -211,9 +203,6 @@ export default function Experience() {
           </div>
         </div>
 
-        <p className="text-center text-muted-foreground text-xs mt-12">
-          Proyectos realizados individualmente antes de formar el equipo
-        </p>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { buildContent, buildStages, siteConfig } from "@/lib/content/landing";
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -13,15 +14,15 @@ export function Build() {
   return (
     <section id="construimos" className="bg-[#F3F3F3] py-16 md:py-20 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl tracking-tight">
+        <h2 className="font-sans text-section">
           {buildContent.titleRegular}
           <span className="font-bold">{buildContent.titleStrong}</span>
         </h2>
-        <p className="mt-4 max-w-5xl text-lg leading-relaxed">{buildContent.subtitle}</p>
+        <p className="mt-4 max-w-5xl text-lead">{buildContent.subtitle}</p>
 
         <div className="mt-10 md:mt-12 flex flex-col gap-12 md:gap-16">
           {buildStages.map((stage, i) => (
-            <div key={stage.badge} className="relative md:min-h-[591px]">
+            <div key={stage.badge} className="relative md:min-h-[591px] md:flex md:flex-col">
               <div
                 className={`relative aspect-[848/591] md:absolute md:inset-y-0 md:w-[62%] md:aspect-auto overflow-hidden rounded-[2rem] md:rounded-[58px] ${
                   i % 2 === 0 ? "md:left-0" : "md:right-0"
@@ -31,20 +32,29 @@ export function Build() {
                   src={stage.image}
                   alt={stage.imageAlt}
                   fill
-                  sizes="(min-width: 768px) 62vw, 100vw"
+                  quality={90}
+                  sizes="(min-width: 1200px) 714px, (min-width: 768px) 62vw, 100vw"
                   className="object-cover"
                 />
               </div>
 
               <div
-                className={`relative md:w-[46%] md:my-[30px] -mt-10 md:mt-0 mx-4 md:mx-0 bg-white rounded-[40px] p-8 md:p-10 flex flex-col gap-4 ${
+                className={`relative md:w-[46%] md:min-h-[531px] -mt-10 md:mt-[30px] md:mb-[30px] mx-4 md:mx-0 bg-white rounded-[40px] p-8 md:p-10 flex flex-col gap-4 ${
                   i % 2 === 0 ? "md:ml-auto" : "md:mr-auto"
                 }`}
               >
                 <span className="self-start rounded-full border border-black px-5 py-1.5 text-base">
                   {stage.badge}
                 </span>
-                <h3 className="text-2xl md:text-3xl font-bold leading-tight">{stage.title}</h3>
+                <h3 className="text-title">
+                  {stage.slug ? (
+                    <Link href={`/etapas/${stage.slug}`} className="hover:text-brand transition-colors">
+                      {stage.title}
+                    </Link>
+                  ) : (
+                    stage.title
+                  )}
+                </h3>
                 <p className="text-base leading-relaxed">{stage.description}</p>
                 <p className="text-base leading-relaxed text-muted-foreground">{stage.includes}</p>
                 <div>
@@ -55,11 +65,19 @@ export function Build() {
                     </p>
                   )}
                 </div>
+                {stage.slug && (
+                  <Link
+                    href={`/etapas/${stage.slug}`}
+                    className="self-start text-base underline underline-offset-4 hover:text-brand transition-colors"
+                  >
+                    {buildContent.detailCta}
+                  </Link>
+                )}
                 <a
                   href={siteConfig.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="self-start mt-2 inline-flex items-center gap-3 text-xl font-bold border-b-[3px] border-brand pb-2 hover:text-brand transition-colors"
+                  className="self-start mt-auto pt-2 inline-flex items-center gap-3 text-body font-semibold border-b-[3px] border-brand pb-2 hover:text-brand transition-colors"
                 >
                   <WhatsAppIcon className="h-6 w-6" />
                   {buildContent.cta}
@@ -72,14 +90,12 @@ export function Build() {
         <p className="mt-12 md:mt-16 text-lg leading-relaxed">
           <span className="font-bold">{buildContent.helperStrong}</span>
           <span className="text-muted-foreground">{buildContent.helperText}</span>
-          <a
+          <Link
             href={buildContent.helperHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono font-semibold hover:text-brand transition-colors"
+            className="font-semibold underline underline-offset-4 hover:text-brand transition-colors"
           >
             {buildContent.helperCta}
-          </a>
+          </Link>
         </p>
       </div>
     </section>

@@ -27,13 +27,17 @@ export function Impulsa() {
       <div className="mx-auto max-w-5xl">
         <div className="text-center mb-12 md:mb-16">
           <p className="text-xs sm:text-sm font-medium tracking-widest uppercase text-muted-foreground mb-4">
-            Programa IMPULSA
+            Programa IMPULSA · Retos universitarios
           </p>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl tracking-tight mb-4">
-            3 retos. 3 victorias.
+          <h2 className="text-section mb-4">
+            Tres retos, tres propuestas ganadoras
           </h2>
           <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-            Empresas reales nos plantearon problemas reales. Nuestra solución fue elegida como la mejor en cada uno.
+            Antes de fundar Castennio competí con mi equipo en IMPULSA, un programa donde
+            empresas plantean un problema real de su operación a equipos universitarios.
+            Ganamos los tres retos en los que participamos. No fueron proyectos entregados a
+            estas empresas: fueron el entrenamiento que define cómo trabajamos hoy, entender
+            el negocio antes de escribir código.
           </p>
         </div>
 
@@ -56,6 +60,10 @@ export function Impulsa() {
             </div>
           ))}
         </div>
+
+        <p className="text-center text-muted-foreground text-xs mt-8">
+          Las marcas mencionadas plantearon los retos del programa. No son clientes de Castennio.
+        </p>
       </div>
     </section>
   );

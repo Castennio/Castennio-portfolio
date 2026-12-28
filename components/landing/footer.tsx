@@ -1,31 +1,116 @@
 import Link from "next/link";
 import { siteConfig, footerContent } from "@/lib/content/landing";
 
+const COLUMN_TITLES: Record<keyof typeof footerContent.links, string> = {
+  empresa: "Empresa",
+  soluciones: "Soluciones",
+  recursos: "Recursos",
+};
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
-    <footer className="border-t border-border py-12 md:py-16 px-4 sm:px-6">
-      <div className="mx-auto max-w-5xl">
-        <div className="flex flex-col md:flex-row justify-between gap-10 mb-10">
-          {/* Brand */}
+    <footer className="bg-[#141414] text-white px-4 sm:px-6 pt-16 pb-10 md:pt-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10">
+          {/* Marca y contacto */}
           <div className="md:max-w-xs">
-            <div className="text-lg font-semibold mb-2">{siteConfig.name}</div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <div className="text-xl font-bold tracking-tight">{siteConfig.name}</div>
+            <p className="mt-4 text-sm leading-relaxed text-white/60">
               {footerContent.description}
             </p>
+
+            <div className="mt-6 flex items-center gap-4">
+              <a
+                href={footerContent.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Castennio en LinkedIn"
+                className="text-white/60 hover:text-brand transition-colors"
+              >
+                <LinkedinIcon className="w-5 h-5" />
+              </a>
+              <a
+                href={footerContent.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Castennio en Instagram"
+                className="text-white/60 hover:text-brand transition-colors"
+              >
+                <InstagramIcon className="w-5 h-5" />
+              </a>
+            </div>
+
+            <div className="mt-6 space-y-2 text-sm">
+              <a
+                href={siteConfig.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-white/80 hover:text-brand transition-colors"
+              >
+                {footerContent.whatsappLabel}
+              </a>
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="block text-white/80 hover:text-brand transition-colors"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            </div>
           </div>
 
-          {/* Links */}
-          <div className="flex gap-12 sm:gap-16">
-            <div>
-              <div className="text-sm font-medium text-muted-foreground mb-3">
-                Servicios
-              </div>
-              <ul className="space-y-2">
-                {footerContent.links.servicios.map((link) => (
-                  <li key={link.label}>
+          {/* Columnas de enlaces */}
+          {(
+            Object.entries(footerContent.links) as [
+              keyof typeof footerContent.links,
+              readonly { label: string; href: string }[],
+            ][]
+          ).map(([key, links]) => (
+            <div key={key}>
+              <div className="text-base font-semibold">{COLUMN_TITLES[key]}</div>
+              <ul className="mt-5 space-y-4">
+                {links.map((link) => (
+                  <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-foreground hover:text-muted-foreground transition-colors"
+                      className="text-sm leading-relaxed text-white/60 hover:text-white transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -33,28 +118,12 @@ export function Footer() {
                 ))}
               </ul>
             </div>
-            <div>
-              <div className="text-sm font-medium text-muted-foreground mb-3">
-                Empresa
-              </div>
-              <ul className="space-y-2">
-                {footerContent.links.empresa.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-foreground hover:text-muted-foreground transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          ))}
         </div>
 
-        <div className="border-t border-border pt-6 text-center text-xs text-muted-foreground">
-          {footerContent.copyright}
+        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-sm text-white/50">
+          <p>{footerContent.copyright}</p>
+          <p>{footerContent.tagline}</p>
         </div>
       </div>
     </footer>

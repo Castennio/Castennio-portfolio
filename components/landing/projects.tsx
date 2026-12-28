@@ -1,51 +1,99 @@
 import Image from "next/image";
-import { projects } from "@/lib/content/landing";
+import { projects, projectsContent, type Project } from "@/lib/content/landing";
+
+function Media({ project, sizes }: { project: Project; sizes: string }) {
+  return (
+    <div className="relative aspect-[423/319] overflow-hidden rounded-[32px] md:rounded-[58px] bg-white/5">
+      {project.image ? (
+        <Image
+          src={project.image}
+          alt={project.imageAlt ?? project.client}
+          fill
+          quality={90}
+          sizes={sizes}
+          className="object-cover object-top"
+        />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center text-white/40 text-sm">
+          Próximamente
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Meta({ project }: { project: Project }) {
+  return (
+    <>
+      <div className="mt-2 flex items-center gap-2 text-label text-white/60">
+        <span>{project.type}</span>
+        {project.status && (
+          <span className="rounded-full border border-white/30 px-2 py-0.5">{project.status}</span>
+        )}
+      </div>
+      {project.url && (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="self-start mt-6 text-body font-semibold border-b-[3px] border-brand pb-1 hover:text-brand transition-colors"
+        >
+          {projectsContent.cta}
+        </a>
+      )}
+    </>
+  );
+}
 
 export function Projects() {
   if (projects.length === 0) return null;
+  const [featured, ...rest] = projects;
 
   return (
-    <section id="proyectos" className="py-16 md:py-24 px-4 sm:px-6">
-      <div className="mx-auto max-w-5xl">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl tracking-tight mb-4">
-            Proyectos
-          </h2>
-          <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto">
-            Plataformas que hemos construido para negocios reales.
-          </p>
+    <section id="proyectos" className="bg-[#1B1B1B] text-white py-16 md:py-24 px-4 sm:px-6">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="font-sans text-section max-w-2xl">
+          {projectsContent.titleRegular}
+          <span className="font-bold">{projectsContent.titleStrong}</span>
+        </h2>
+
+        <div className="mt-12 md:mt-16 flex flex-col gap-8 lg:gap-14">
+          <div className="bg-[#2F2F2F] rounded-[40px] p-7 md:p-12 grid md:grid-cols-2 gap-8 md:gap-12 md:items-center">
+            <Media project={featured} sizes="(min-width: 1024px) 520px, (min-width: 768px) 45vw, 84vw" />
+            <div className="flex flex-col">
+              <h3 className="text-title">{featured.client}</h3>
+              <Meta project={featured} />
+            </div>
+          </div>
+
+          {rest.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14">
+              {rest.map((project) => (
+                <div
+                  key={project.client}
+                  className="bg-[#2F2F2F] rounded-[40px] p-7 md:px-[11.5%] md:pt-[8%] md:pb-10 flex flex-col"
+                >
+                  <Media project={project} sizes="(min-width: 1024px) 420px, (min-width: 768px) 38vw, 76vw" />
+                  <h3 className="mt-6 text-title">
+                    {project.client}
+                  </h3>
+                  <div className="mt-auto flex flex-col">
+                    <Meta project={project} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project, i) => (
-            <a
-              key={i}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group border border-border rounded-xl overflow-hidden bg-card hover:shadow-md transition-shadow"
-            >
-              <div className="aspect-[3/2] relative overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  fill
-                  className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
-              </div>
-              <div className="p-6">
-                <div className="text-xs font-medium text-muted-foreground mb-1">
-                  {project.type}
-                </div>
-                <h3 className="font-semibold text-lg mb-2">{project.client}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {project.description}
-                </p>
-              </div>
-            </a>
-          ))}
-        </div>
+        <p className="mt-12 text-center text-sm text-white/60">
+          <a
+            href={projectsContent.independentHref}
+            className="underline underline-offset-4 hover:text-white transition-colors"
+          >
+            {projectsContent.independentCta}
+          </a>
+        </p>
       </div>
     </section>
   );
