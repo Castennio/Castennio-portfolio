@@ -5,7 +5,7 @@ export function Benefits() {
     <section id="beneficios" className="py-16 md:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl tracking-tight mb-4">
+          <h2 className="text-section mb-4">
             Por qué tu negocio lo necesita
           </h2>
           <p className="text-muted-foreground text-base md:text-lg max-w-xl mx-auto">

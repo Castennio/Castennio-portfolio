@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  weight: ["400"],
+const schibsted = Schibsted_Grotesk({
+  // Variable: un solo archivo cubre el eje 400–900.
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-schibsted",
   display: "swap",
 });
 
@@ -42,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${instrumentSerif.variable} antialiased`}
+      className={`${schibsted.variable} antialiased`}
     >
       <body className="font-sans">{children}</body>
     </html>

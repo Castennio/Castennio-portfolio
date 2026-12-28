@@ -29,8 +29,64 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-schibsted);
+
+  /* ============================================
+     ESCALA TIPOGRÁFICA POR ROL
+     Cada rol trae su interlineado, tracking y peso:
+     el punto de uso elige el ROL, nunca los valores.
+     Los titulares escalan de forma fluida entre móvil
+     y escritorio; cuerpo y etiquetas son fijos.
+     ============================================ */
+
+  /* Solo el h1 del hero. Un peso que aparece una vez por página. */
+  --text-display: clamp(2.25rem, 1.5925rem + 2.697vw, 3.75rem);  /* 36 → 60 · tope en 1280 */
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 800;
+
+  /* Titular de sección (h2). El peso lo pone el mix regular + bold. */
+  --text-section: clamp(1.875rem, 1.601rem + 1.124vw, 2.5rem);   /* 30 → 40 · tope en 1280 */
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.025em;
+
+  /* Titular de bloque: etapas, tarjetas de proyecto, pasos del proceso. */
+  --text-title: clamp(1.5rem, 1.281rem + 0.899vw, 2rem);         /* 24 → 32 · tope en 1280 */
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 700;
+
+  /* Subtítulo: títulos de tarjeta pequeños y preguntas del FAQ. */
+  --text-subtitle: 1.25rem;                                       /* 20 */
+  --text-subtitle--line-height: 1.35;
+  --text-subtitle--letter-spacing: -0.01em;
+  --text-subtitle--font-weight: 600;
+
+  /* Bajada que acompaña a un titular de sección. */
+  --text-lead: clamp(1.125rem, 1.07rem + 0.225vw, 1.25rem);       /* 18 → 20 · tope en 1280 */
+  --text-lead--line-height: 1.6;
+
+  /* Texto corrido. */
+  --text-body: 1.0625rem;                                         /* 17 */
+  --text-body--line-height: 1.65;
+
+  /* Texto de lectura dentro de tarjetas y listas. Nunca baja de 16px. */
+  --text-note: 1rem;                                              /* 16 */
+  --text-note--line-height: 1.55;
+
+  /* Navegación de la barra superior. Compacta a propósito: compite con el logo
+     y el botón, no con el contenido. En el menú móvil se usa `text-note`,
+     porque un enlace táctil necesita más cuerpo que uno apuntado con el ratón. */
+  --text-nav: 0.875rem;                                           /* 14 */
+  --text-nav--line-height: 1.4;
+  --text-nav--font-weight: 500;
+
+  /* Etiquetas y metadatos. El único rol por debajo de 16px: no se lee de corrido. */
+  --text-label: 0.875rem;                                         /* 14 */
+  --text-label--line-height: 1.45;
+  --text-label--letter-spacing: 0.01em;
+  --text-label--font-weight: 500;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -125,3 +181,64 @@ html {
 .animate-number {
   animation: pulse-number 0.3s ease-in-out;
 }
+
+/* ============================================
+   CUERPO DE LAS GUÍAS (HTML generado desde Markdown)
+   ============================================ */
+
+.guide-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.guide-body > * + * {
+  margin-top: 1.25em;
+}
+.guide-body h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 2.5em;
+}
+.guide-body h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 2em;
+}
+.guide-body ul,
+.guide-body ol {
+  padding-inline-start: 1.5rem;
+}
+.guide-body ul { list-style: disc; }
+.guide-body ol { list-style: decimal; }
+.guide-body li + li { margin-top: 0.4em; }
+.guide-body a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--brand);
+  text-decoration-thickness: 2px;
+}
+.guide-body strong { font-weight: 700; }
+.guide-body blockquote {
+  border-inline-start: 3px solid var(--brand);
+  padding-inline-start: 1.25rem;
+  color: var(--muted-foreground);
+}
+.guide-body code {
+  background: var(--secondary);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3rem;
+  font-size: 0.9em;
+}
+.guide-body table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+.guide-body th,
+.guide-body td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: start;
+}
+.guide-body th { font-weight: 700; background: var(--secondary); }

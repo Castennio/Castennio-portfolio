@@ -17,13 +17,13 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 pt-32 pb-16 md:pt-40 md:pb-24 grid md:grid-cols-[1.15fr_1fr] gap-10 md:gap-4 items-center">
         <div>
-          <h1 className="font-sans font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.1] tracking-tight text-balance">
+          <h1 className="font-sans text-display text-balance">
             {heroContent.titleStart}
             <span className="text-brand">{heroContent.titleHighlight1}</span>{" "}
             <span className="text-brand">{heroContent.titleHighlight2}</span>
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg sm:text-xl text-white/80 leading-relaxed">
+          <p className="mt-6 max-w-xl text-lead text-white/80">
             {heroContent.subtitle}
           </p>
 
@@ -32,13 +32,13 @@ export function Hero() {
               href={siteConfig.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-8 py-4 text-base sm:text-lg bg-brand text-brand-foreground hover:bg-brand/90 transition-colors"
+              className="inline-flex items-center justify-center px-8 py-4 text-note font-semibold bg-brand text-brand-foreground hover:bg-brand/90 transition-colors"
             >
               {heroContent.cta}
             </a>
             <a
               href="#proyectos"
-              className="inline-flex items-center justify-center px-8 py-4 text-base sm:text-lg border border-white text-white hover:bg-white hover:text-[#1A1A1A] transition-colors"
+              className="inline-flex items-center justify-center px-8 py-4 text-note font-semibold border border-white text-white hover:bg-white hover:text-[#1A1A1A] transition-colors"
             >
               {heroContent.secondaryCta}
             </a>

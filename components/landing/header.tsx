@@ -13,7 +13,7 @@ export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link href="/" className="text-lg font-semibold">
+        <Link href="/" className="text-subtitle">
           {siteConfig.name}
         </Link>
 
@@ -22,7 +22,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="text-nav text-muted-foreground hover:text-foreground transition-colors"
             >
               {link.label}
             </Link>
@@ -50,7 +50,7 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="text-base text-foreground hover:text-muted-foreground transition-colors"
+                    className="text-note text-foreground hover:text-muted-foreground transition-colors"
                   >
                     {link.label}
                   </Link>

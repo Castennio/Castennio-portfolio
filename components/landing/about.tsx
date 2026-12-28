@@ -17,13 +17,13 @@ export function About() {
         </div>
 
         <div className="flex flex-col gap-6">
-          <h2 className="font-sans text-3xl sm:text-4xl leading-tight tracking-tight text-balance">
+          <h2 className="font-sans text-section text-balance">
             <span className="font-extrabold">{aboutContent.titleStrong}</span>
             {aboutContent.titleRegular}
           </h2>
 
           {aboutContent.paragraphs.map((text) => (
-            <p key={text} className="text-lg sm:text-xl leading-relaxed">
+            <p key={text} className="text-lead">
               {text}
             </p>
           ))}
@@ -34,7 +34,7 @@ export function About() {
 
           <Link
             href={aboutContent.ctaHref}
-            className="self-start text-lg sm:text-xl border-b-[3px] border-brand pb-2 hover:text-brand transition-colors"
+            className="self-start text-body font-semibold border-b-[3px] border-brand pb-2 hover:text-brand transition-colors"
           >
             {aboutContent.cta}
           </Link>
