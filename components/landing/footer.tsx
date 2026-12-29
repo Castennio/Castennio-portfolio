@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig, footerContent } from "@/lib/content/landing";
 
@@ -52,7 +53,13 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10">
           {/* Marca y contacto */}
           <div className="md:max-w-xs">
-            <div className="text-xl font-bold tracking-tight">{siteConfig.name}</div>
+            <Image
+              src="/images/logo-texto-castennio.svg"
+              alt={siteConfig.name}
+              width={140}
+              height={53}
+              unoptimized
+            />
             <p className="mt-4 text-sm leading-relaxed text-white/60">
               {footerContent.description}
             </p>
