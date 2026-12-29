@@ -47,13 +47,9 @@ export function Build() {
                   {stage.badge}
                 </span>
                 <h3 className="text-title">
-                  {stage.slug ? (
-                    <Link href={`/etapas/${stage.slug}`} className="hover:text-brand transition-colors">
-                      {stage.title}
-                    </Link>
-                  ) : (
-                    stage.title
-                  )}
+                  <Link href={`/etapas/${stage.slug}`} className="hover:text-brand transition-colors">
+                    {stage.title}
+                  </Link>
                 </h3>
                 <p className="text-base leading-relaxed">{stage.description}</p>
                 <p className="text-base leading-relaxed text-muted-foreground">{stage.includes}</p>
@@ -65,14 +61,12 @@ export function Build() {
                     </p>
                   )}
                 </div>
-                {stage.slug && (
-                  <Link
-                    href={`/etapas/${stage.slug}`}
-                    className="self-start text-base underline underline-offset-4 hover:text-brand transition-colors"
-                  >
-                    {buildContent.detailCta}
-                  </Link>
-                )}
+                <Link
+                  href={`/etapas/${stage.slug}`}
+                  className="self-start text-base underline underline-offset-4 hover:text-brand transition-colors"
+                >
+                  {buildContent.detailCta}
+                </Link>
                 <a
                   href={siteConfig.whatsappUrl}
                   target="_blank"

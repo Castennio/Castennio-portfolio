@@ -66,29 +66,6 @@ export type Benefit = {
   description: string;
 };
 
-export const benefits: Benefit[] = [
-  {
-    title: "Actualizas sin depender de nadie",
-    description:
-      "Cambia precios, agrega productos o actualiza fotos cuando quieras. No necesitas llamar a un desarrollador cada vez.",
-  },
-  {
-    title: "Todo en un solo lugar",
-    description:
-      "Olvídate de archivos sueltos, fotos en el celular y listas en Excel. Tu información vive en un solo sitio, siempre accesible.",
-  },
-  {
-    title: "Catálogo profesional para tus clientes",
-    description:
-      "Comparte un enlace limpio y profesional en vez de fotos sueltas por WhatsApp. Tu negocio se ve como merece.",
-  },
-  {
-    title: "Funciona en cualquier dispositivo",
-    description:
-      "Tu plataforma y catálogo se ven bien en celular, tablet y computadora. Tus clientes acceden desde donde sea.",
-  },
-];
-
 export type ProcessStep = {
   number: string;
   title: string;
@@ -325,8 +302,8 @@ export const aboutContent = {
 } as const;
 
 export type BuildStage = {
-  /** Presente sólo en etapas con página de detalle propia (/etapas/<slug>). */
-  slug?: string;
+  /** Cada etapa tiene su página de detalle en /etapas/<slug>. */
+  slug: string;
   badge: string;
   title: string;
   description: string;
@@ -335,6 +312,13 @@ export type BuildStage = {
   priceNote?: string;
   image: string;
   imageAlt: string;
+  /** Contenido exclusivo de la página de detalle. */
+  detail: {
+    /** Lo que se construye: tangible, se entrega. */
+    deliverables: Benefit[];
+    /** Lo que cambia en el negocio una vez que está funcionando. */
+    outcomes: Benefit[];
+  };
 };
 
 export const buildContent = {
@@ -350,6 +334,23 @@ export const buildContent = {
   helperHref: "/diagnostico",
 } as const;
 
+/** Rótulos de las secciones que sólo viven en /etapas/<slug>. */
+export const stageDetailContent = {
+  signalsTitle: "¿Te suena alguna de estas?",
+  signalsSubtitle:
+    "Situaciones concretas que esta etapa resuelve. Si reconoces más de una, vas por buen camino.",
+  signalsCta: "Ver todas las situaciones →",
+  signalsHref: "/diagnostico",
+  deliverablesTitle: "Qué incluye",
+  deliverablesSubtitle: "Lo que se construye y queda funcionando en tu negocio.",
+  outcomesTitle: "Qué cambia en tu día a día",
+  outcomesSubtitle: "No es la lista de funciones: es lo que notas una vez que está andando.",
+  navTitle: "Las etapas se construyen una sobre otra",
+  prevLabel: "Etapa anterior",
+  nextLabel: "Etapa siguiente",
+  allStages: "Ver las cinco etapas",
+} as const;
+
 export const buildStages: BuildStage[] = [
   {
     slug: "cms-y-plataforma-web",
@@ -362,8 +363,55 @@ export const buildStages: BuildStage[] = [
     price: "Desde S/ 2,420 + IGV - varía según complejidad",
     image: "/images/construimos-cms.png",
     imageAlt: "Panel administrativo de productos en una laptop",
+    detail: {
+      deliverables: [
+        {
+          title: "Sitio web propio",
+          description:
+            "Tu negocio con dirección propia en internet: quién eres, qué vendes y cómo contactarte. No un perfil prestado en una red social.",
+        },
+        {
+          title: "Catálogo digital",
+          description:
+            "Todos tus productos con foto, descripción y precio, en un enlace que mandas por WhatsApp y que siempre está al día.",
+        },
+        {
+          title: "Panel administrativo",
+          description:
+            "Desde donde agregas, editas y ordenas lo que publicas. Pensado para que lo use tu equipo, no un programador.",
+        },
+        {
+          title: "Gestión de contenido",
+          description:
+            "Categorías, artículos, imágenes y textos de tu sitio. Los cambias tú, cuando quieras, sin pedirle permiso a nadie.",
+        },
+      ],
+      outcomes: [
+        {
+          title: "Actualizas sin depender de nadie",
+          description:
+            "Cambia precios, agrega productos o actualiza fotos cuando quieras. No necesitas llamar a un desarrollador cada vez.",
+        },
+        {
+          title: "Todo en un solo lugar",
+          description:
+            "Olvídate de archivos sueltos, fotos en el celular y listas en Excel. Tu información vive en un solo sitio, siempre accesible.",
+        },
+        {
+          title: "Catálogo profesional para tus clientes",
+          description:
+            "Comparte un enlace limpio y profesional en vez de fotos sueltas por WhatsApp. Tu negocio se ve como merece.",
+        },
+        {
+          title: "Funciona en cualquier dispositivo",
+          description:
+            "Tu plataforma y catálogo se ven bien en celular, tablet y computadora. Tus clientes acceden desde donde sea.",
+        },
+      ],
+    },
   },
   {
+    slug: "conexion-comercial",
     badge: "ETAPA 02",
     title: "Conexión comercial",
     description:
@@ -374,8 +422,60 @@ export const buildStages: BuildStage[] = [
     priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
     image: "/images/construimos-conexion-comercial.png",
     imageAlt: "Tienda en línea y checkout móvil con pasarela de pagos",
+    detail: {
+      deliverables: [
+        {
+          title: "Carrito de compras",
+          description:
+            "Tus clientes arman su pedido solos, ven el total antes de confirmar y a ti te llega completo y ordenado.",
+        },
+        {
+          title: "Pasarela de pagos",
+          description:
+            "Cobras con tarjeta, billetera o transferencia desde tu propia plataforma. El pago queda registrado junto al pedido.",
+        },
+        {
+          title: "WhatsApp conectado",
+          description:
+            "El botón abre la conversación con el producto ya escrito. Dejas de preguntar «¿cuál de todos?» en cada chat.",
+        },
+        {
+          title: "Formularios y cotizaciones",
+          description:
+            "Las solicitudes llegan a un solo lugar, con los datos que necesitas para responder. Ninguna se queda en un cuaderno.",
+        },
+        {
+          title: "Gestión de prospectos",
+          description:
+            "Quién preguntó, por qué producto y en qué quedó. El historial de cada cliente en una sola vista.",
+        },
+      ],
+      outcomes: [
+        {
+          title: "Vendes también cuando no estás",
+          description:
+            "Tu plataforma toma pedidos de madrugada, domingos y feriados. No dependes de tener el celular en la mano.",
+        },
+        {
+          title: "Cobras más rápido",
+          description:
+            "El cliente paga en el momento en que decide, no dos días después cuando te acordaste de mandarle el número de cuenta.",
+        },
+        {
+          title: "Dejas de perder pedidos",
+          description:
+            "Todo entra por el mismo canal y queda registrado. Se acaba el «creo que alguien me escribió por esto».",
+        },
+        {
+          title: "Sabes en qué quedó cada consulta",
+          description:
+            "Ves quién preguntó, qué le interesó y si compró. Haces seguimiento con información, no de memoria.",
+        },
+      ],
+    },
   },
   {
+    slug: "automatizacion-empresarial",
     badge: "ETAPA 03",
     title: "Automatización empresarial",
     description:
@@ -385,8 +485,55 @@ export const buildStages: BuildStage[] = [
     price: "Desde S/ 420 + IGV - varía según complejidad",
     image: "/images/construimos-automatizacion.png",
     imageAlt: "Panel de automatizaciones y flujos de trabajo en una laptop",
+    detail: {
+      deliverables: [
+        {
+          title: "Notificaciones automáticas",
+          description:
+            "Tu cliente recibe la confirmación de su pedido y tú el aviso del movimiento, sin que nadie tenga que escribirlo.",
+        },
+        {
+          title: "Seguimiento de prospectos",
+          description:
+            "Al que preguntó y no compró le llega un recordatorio en el momento adecuado. Sin que tú lleves la cuenta.",
+        },
+        {
+          title: "Flujos de trabajo",
+          description:
+            "Las tareas que hoy haces a mano cada mañana se definen una vez y después se ejecutan solas.",
+        },
+        {
+          title: "Integraciones",
+          description:
+            "Tu plataforma conversa con las herramientas que ya usas, para que no tengas que copiar la misma información dos veces.",
+        },
+      ],
+      outcomes: [
+        {
+          title: "Recuperas horas de tu semana",
+          description:
+            "El tiempo que hoy se va en tareas repetitivas vuelve a tu equipo, para lo que sí necesita criterio.",
+        },
+        {
+          title: "La información deja de copiarse a mano",
+          description:
+            "Un dato se registra una vez y aparece donde tiene que aparecer. Menos errores de tipeo, menos versiones distintas.",
+        },
+        {
+          title: "Nada se queda sin respuesta",
+          description:
+            "Los avisos salen solos, a la hora que corresponde, aunque ese día estuviera todo el mundo ocupado.",
+        },
+        {
+          title: "El negocio no depende de que alguien se acuerde",
+          description:
+            "El proceso queda escrito. Si entra alguien nuevo al equipo, sigue funcionando igual.",
+        },
+      ],
+    },
   },
   {
+    slug: "inteligencia-artificial",
     badge: "ETAPA 04",
     title: "Inteligencia artificial empresarial",
     description:
@@ -397,8 +544,55 @@ export const buildStages: BuildStage[] = [
     priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
     image: "/images/construimos-ia.png",
     imageAlt: "Asistente de IA consultando el catálogo del negocio en laptop y móvil",
+    detail: {
+      deliverables: [
+        {
+          title: "Asistente de atención",
+          description:
+            "Responde las preguntas de siempre —horarios, stock, precios, envíos— con la información real de tu negocio.",
+        },
+        {
+          title: "Búsqueda inteligente",
+          description:
+            "El cliente escribe como habla y encuentra el producto, aunque no sepa el nombre exacto que tú le pusiste.",
+        },
+        {
+          title: "Apoyo para tu equipo",
+          description:
+            "Consultan el catálogo, el historial o un documento en lenguaje normal y reciben la respuesta al momento.",
+        },
+        {
+          title: "Acotado a tu información",
+          description:
+            "No es un asistente genérico: responde con tus productos, tus precios y tus políticas, y lo limitamos para que no invente.",
+        },
+      ],
+      outcomes: [
+        {
+          title: "Dejas de contestar lo mismo todo el día",
+          description:
+            "Las preguntas repetidas se resuelven solas y tú entras cuando de verdad hay algo que decidir.",
+        },
+        {
+          title: "Atiendes a cualquier hora",
+          description:
+            "La consulta de las once de la noche recibe respuesta a las once de la noche.",
+        },
+        {
+          title: "Tus clientes encuentran lo que buscan",
+          description:
+            "Menos «no tengo eso» cuando en realidad sí lo tienes, solo que guardado con otro nombre.",
+        },
+        {
+          title: "Tu equipo arranca más rápido",
+          description:
+            "Lo que antes era preguntarle al que sabe, ahora se consulta y se responde en el momento.",
+        },
+      ],
+    },
   },
   {
+    slug: "analitica-empresarial",
     badge: "ETAPA 05",
     title: "Analítica empresarial",
     description:
@@ -409,5 +603,51 @@ export const buildStages: BuildStage[] = [
     priceNote: "Desde S/ 300 + IGV si ya implementaste etapas anteriores.",
     image: "/images/construimos-analitica.png",
     imageAlt: "Dashboard de analítica ejecutiva en una laptop",
+    detail: {
+      deliverables: [
+        {
+          title: "Dashboard ejecutivo",
+          description:
+            "Una sola pantalla con cómo va el negocio hoy, esta semana y este mes. Sin armar el reporte a mano.",
+        },
+        {
+          title: "Indicadores comerciales",
+          description:
+            "Qué se vende, qué no, qué deja margen y qué cliente vuelve. Los números que mueven las decisiones.",
+        },
+        {
+          title: "Analítica web",
+          description:
+            "De dónde llega tu gente, qué mira y en qué punto se va sin comprar.",
+        },
+        {
+          title: "Reportes personalizados",
+          description:
+            "Los cortes que tú pides, en el formato que usas, listos para la reunión.",
+        },
+      ],
+      outcomes: [
+        {
+          title: "Sabes qué te deja ganancia",
+          description:
+            "Dejas de asumir cuál es tu mejor producto y lo ves en los números.",
+        },
+        {
+          title: "Decides con datos, no a puro olfato",
+          description:
+            "El olfato sigue sirviendo; la diferencia es que ahora tiene con qué contrastarse.",
+        },
+        {
+          title: "Detectas problemas a tiempo",
+          description:
+            "Una caída se nota la semana que pasa, no tres meses después cuando ya salió cara.",
+        },
+        {
+          title: "Inviertes donde sí rinde",
+          description:
+            "Ves qué canal te trae clientes de verdad y dejas de gastar en el que solo trae visitas.",
+        },
+      ],
+    },
   },
 ];

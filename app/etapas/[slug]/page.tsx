@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/landing/header';
 import { Footer } from '@/components/landing/footer';
 import { FeaturesTabs } from '@/components/landing/features-tabs';
-import { Benefits } from '@/components/landing/benefits';
+import { StageDetail } from '@/components/landing/stage-detail';
 import { CTA } from '@/components/landing/cta';
 import { buildContent, buildStages, siteConfig } from '@/lib/content/landing';
 
@@ -13,7 +13,7 @@ type Params = { params: Promise<{ slug: string }> };
 const stageBySlug = (slug: string) => buildStages.find((s) => s.slug === slug);
 
 export function generateStaticParams() {
-  return buildStages.filter((s) => s.slug).map((s) => ({ slug: s.slug! }));
+  return buildStages.map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({ params }: Params) {
@@ -52,7 +52,6 @@ export default async function EtapaPage({ params }: Params) {
                   {stage.title}
                 </h1>
                 <p className="text-lg leading-relaxed">{stage.description}</p>
-                <p className="text-lg leading-relaxed text-muted-foreground">{stage.includes}</p>
                 <div>
                   <p className="text-lg font-bold">{stage.price}</p>
                   {stage.priceNote && (
@@ -83,13 +82,10 @@ export default async function EtapaPage({ params }: Params) {
           </div>
         </section>
 
-        {/* Detalle propio de la etapa 01: el panel administrable y sus beneficios. */}
-        {stage.slug === 'cms-y-plataforma-web' && (
-          <>
-            <FeaturesTabs />
-            <Benefits />
-          </>
-        )}
+        {/* Sólo la etapa 01 tiene capturas reales del producto. */}
+        {stage.slug === 'cms-y-plataforma-web' && <FeaturesTabs />}
+
+        <StageDetail stage={stage} />
 
         <CTA />
       </main>
