@@ -1,10 +1,10 @@
 import { Header } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
-import { Impulsa } from "@/components/landing/impulsa";
-import { FeaturesTabs } from "@/components/landing/features-tabs";
-import { Benefits } from "@/components/landing/benefits";
+import { About } from "@/components/landing/about";
+import { Build } from "@/components/landing/build";
 import { Process } from "@/components/landing/process";
 import { Projects } from "@/components/landing/projects";
+import { Guides } from "@/components/landing/guides";
 import { Testimonial } from "@/components/landing/testimonial";
 import { FAQ } from "@/components/landing/faq";
 import { CTA } from "@/components/landing/cta";
@@ -13,14 +13,14 @@ import { Footer } from "@/components/landing/footer";
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header overlay />
       <main>
         <Hero />
-        <Impulsa />
-        <FeaturesTabs />
-        <Benefits />
+        <About />
+        <Build />
         <Process />
         <Projects />
+        <Guides />
         <Testimonial />
         <FAQ />
         <CTA />

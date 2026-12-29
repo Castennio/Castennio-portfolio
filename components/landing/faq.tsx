@@ -13,10 +13,10 @@ export function FAQ() {
     <section id="faq" className="py-16 md:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl flex flex-col lg:flex-row gap-10 lg:gap-16">
         <div className="lg:w-2/5 shrink-0">
-          <h2 className="font-serif text-3xl md:text-4xl tracking-tight mb-3">
+          <h2 className="text-section mb-3">
             Preguntas frecuentes
           </h2>
-          <p className="text-muted-foreground text-base">
+          <p className="text-muted-foreground text-lead">
             Lo que nuestros clientes suelen preguntarnos antes de empezar.
           </p>
         </div>
@@ -24,10 +24,10 @@ export function FAQ() {
         <Accordion type="multiple" className="flex-1">
           {faqItems.map((item, i) => (
             <AccordionItem key={i} value={`faq-${i}`}>
-              <AccordionTrigger className="text-left text-base font-medium">
+              <AccordionTrigger className="text-left text-subtitle">
                 {item.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground leading-relaxed">
+              <AccordionContent className="text-muted-foreground text-note">
                 {item.answer}
               </AccordionContent>
             </AccordionItem>

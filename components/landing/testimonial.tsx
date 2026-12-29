@@ -9,7 +9,7 @@ export function Testimonial() {
   return (
     <section className="py-16 md:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-3xl text-center">
-        <blockquote className="font-serif text-2xl md:text-3xl leading-snug tracking-tight mb-6">
+        <blockquote className="text-title mb-6">
           &ldquo;{t.quote}&rdquo;
         </blockquote>
         <div>

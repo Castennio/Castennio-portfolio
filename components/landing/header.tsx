@@ -1,20 +1,52 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { siteConfig, navLinks } from "@/lib/content/landing";
 
-export function Header() {
+/**
+ * `overlay`: el header se monta encima del contenido (sólo el landing, cuyo
+ * hero es oscuro). Ahí arranca transparente y toma el vidrio negro al bajar.
+ * El resto de páginas reserva el espacio con `pt-16`, así que detrás del
+ * header hay fondo claro: ahí el vidrio va siempre puesto o el texto blanco
+ * quedaría sobre blanco.
+ */
+export function Header({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!overlay) return;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll(); // por si la página carga ya desplazada
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overlay]);
+
+  const glass = !overlay || scrolled;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        glass
+          ? "bg-black/75 backdrop-blur-xl backdrop-saturate-150 border-white/10"
+          : "bg-transparent border-transparent"
+      }`}
+    >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-3 flex items-center justify-between">
-        <Link href="/" className="text-lg font-semibold">
-          {siteConfig.name}
+        <Link href="/" aria-label={siteConfig.name}>
+          <Image
+            src="/images/logo-texto-castennio.svg"
+            alt={siteConfig.name}
+            width={106}
+            height={40}
+            priority
+            unoptimized
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-6">
@@ -22,7 +54,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              className="text-nav text-white/70 hover:text-white transition-colors"
             >
               {link.label}
             </Link>
@@ -30,7 +62,11 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button asChild size="sm" className="hidden sm:inline-flex rounded-full">
+          <Button
+            asChild
+            size="sm"
+            className="hidden sm:inline-flex rounded-full bg-white text-black hover:bg-white/90"
+          >
             <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">
               Solicitar cotización
             </a>
@@ -38,24 +74,31 @@ export function Header() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden text-white hover:bg-white/10 hover:text-white"
+              >
                 <Menu className="h-5 w-5" />
                 <span className="sr-only">Menú</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-72">
-              <nav className="flex flex-col gap-4 mt-8">
+            <SheetContent
+              side="right"
+              className="w-72 bg-black/90 backdrop-blur-xl backdrop-saturate-150 border-white/10 text-white [&>button]:opacity-100 [&>button]:text-white"
+            >
+              <nav className="flex flex-col gap-4 mt-8 px-6">
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     onClick={() => setOpen(false)}
-                    className="text-base text-foreground hover:text-muted-foreground transition-colors"
+                    className="text-note text-white hover:text-white/70 transition-colors"
                   >
                     {link.label}
                   </Link>
                 ))}
-                <Button asChild className="mt-4 rounded-full">
+                <Button asChild className="mt-4 rounded-full bg-white text-black hover:bg-white/90">
                   <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">
                     Solicitar cotización
                   </a>
