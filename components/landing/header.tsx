@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu } from "lucide-react";
@@ -8,11 +8,35 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { siteConfig, navLinks } from "@/lib/content/landing";
 
-export function Header() {
+/**
+ * `overlay`: el header se monta encima del contenido (sólo el landing, cuyo
+ * hero es oscuro). Ahí arranca transparente y toma el vidrio negro al bajar.
+ * El resto de páginas reserva el espacio con `pt-16`, así que detrás del
+ * header hay fondo claro: ahí el vidrio va siempre puesto o el texto blanco
+ * quedaría sobre blanco.
+ */
+export function Header({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!overlay) return;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll(); // por si la página carga ya desplazada
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overlay]);
+
+  const glass = !overlay || scrolled;
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/75 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        glass
+          ? "bg-black/75 backdrop-blur-xl backdrop-saturate-150 border-white/10"
+          : "bg-transparent border-transparent"
+      }`}
+    >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 py-3 flex items-center justify-between">
         <Link href="/" aria-label={siteConfig.name}>
           <Image

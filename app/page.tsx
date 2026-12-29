@@ -13,7 +13,7 @@ import { Footer } from "@/components/landing/footer";
 export default function Home() {
   return (
     <>
-      <Header />
+      <Header overlay />
       <main>
         <Hero />
         <About />

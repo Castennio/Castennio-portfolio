@@ -338,13 +338,13 @@ export const buildContent = {
 export const stageDetailContent = {
   signalsTitle: "¿Te suena alguna de estas?",
   signalsSubtitle:
-    "Situaciones concretas que esta etapa resuelve. Si reconoces más de una, vas por buen camino.",
+    "Lo que nos cuentan los negocios que llegan a esta etapa. Si reconoces más de una, esta es la tuya.",
   signalsCta: "Ver todas las situaciones →",
   signalsHref: "/diagnostico",
   deliverablesTitle: "Qué incluye",
   deliverablesSubtitle: "Lo que se construye y queda funcionando en tu negocio.",
   outcomesTitle: "Qué cambia en tu día a día",
-  outcomesSubtitle: "No es la lista de funciones: es lo que notas una vez que está andando.",
+  outcomesSubtitle: "Lo que notas cuando ya lleva unas semanas funcionando.",
   navTitle: "Las etapas se construyen una sobre otra",
   prevLabel: "Etapa anterior",
   nextLabel: "Etapa siguiente",
@@ -368,7 +368,7 @@ export const buildStages: BuildStage[] = [
         {
           title: "Sitio web propio",
           description:
-            "Tu negocio con dirección propia en internet: quién eres, qué vendes y cómo contactarte. No un perfil prestado en una red social.",
+            "Una dirección propia en internet donde está quién eres, qué vendes y cómo te contactan.",
         },
         {
           title: "Catálogo digital",
@@ -378,12 +378,12 @@ export const buildStages: BuildStage[] = [
         {
           title: "Panel administrativo",
           description:
-            "Desde donde agregas, editas y ordenas lo que publicas. Pensado para que lo use tu equipo, no un programador.",
+            "Desde ahí agregas, editas y ordenas lo que publicas. Lo maneja tu equipo sin ayuda técnica.",
         },
         {
           title: "Gestión de contenido",
           description:
-            "Categorías, artículos, imágenes y textos de tu sitio. Los cambias tú, cuando quieras, sin pedirle permiso a nadie.",
+            "Categorías, artículos, imágenes y textos de tu sitio los cambias tú, cuando quieras.",
         },
       ],
       outcomes: [
@@ -459,7 +459,7 @@ export const buildStages: BuildStage[] = [
         {
           title: "Cobras más rápido",
           description:
-            "El cliente paga en el momento en que decide, no dos días después cuando te acordaste de mandarle el número de cuenta.",
+            "El cliente paga en el momento en que decide comprar, sin esperar a que le mandes el número de cuenta.",
         },
         {
           title: "Dejas de perder pedidos",
@@ -469,7 +469,7 @@ export const buildStages: BuildStage[] = [
         {
           title: "Sabes en qué quedó cada consulta",
           description:
-            "Ves quién preguntó, qué le interesó y si compró. Haces seguimiento con información, no de memoria.",
+            "Ves quién preguntó, qué le interesó y si llegó a comprar. El seguimiento deja de depender de tu memoria.",
         },
       ],
     },
@@ -490,17 +490,17 @@ export const buildStages: BuildStage[] = [
         {
           title: "Notificaciones automáticas",
           description:
-            "Tu cliente recibe la confirmación de su pedido y tú el aviso del movimiento, sin que nadie tenga que escribirlo.",
+            "Tu cliente recibe la confirmación de su pedido y tú el aviso del movimiento. Nadie tiene que escribirlo a mano.",
         },
         {
           title: "Seguimiento de prospectos",
           description:
-            "Al que preguntó y no compró le llega un recordatorio en el momento adecuado. Sin que tú lleves la cuenta.",
+            "Al que preguntó y no compró le llega un recordatorio a los días. Tú no tienes que llevar la cuenta.",
         },
         {
           title: "Flujos de trabajo",
           description:
-            "Las tareas que hoy haces a mano cada mañana se definen una vez y después se ejecutan solas.",
+            "Las tareas que hoy haces a mano cada mañana se configuran una vez y después corren solas.",
         },
         {
           title: "Integraciones",
@@ -512,17 +512,17 @@ export const buildStages: BuildStage[] = [
         {
           title: "Recuperas horas de tu semana",
           description:
-            "El tiempo que hoy se va en tareas repetitivas vuelve a tu equipo, para lo que sí necesita criterio.",
+            "Las horas que hoy se van en tareas repetitivas tu equipo las usa en atender y vender.",
         },
         {
           title: "La información deja de copiarse a mano",
           description:
-            "Un dato se registra una vez y aparece donde tiene que aparecer. Menos errores de tipeo, menos versiones distintas.",
+            "Un dato se registra una vez y aparece en todos lados. Se acaban los errores de tipeo y las versiones que no coinciden.",
         },
         {
           title: "Nada se queda sin respuesta",
           description:
-            "Los avisos salen solos, a la hora que corresponde, aunque ese día estuviera todo el mundo ocupado.",
+            "Los avisos salen solos a la hora que corresponde, aunque ese día esté todo el mundo ocupado.",
         },
         {
           title: "El negocio no depende de que alguien se acuerde",
@@ -549,7 +549,7 @@ export const buildStages: BuildStage[] = [
         {
           title: "Asistente de atención",
           description:
-            "Responde las preguntas de siempre —horarios, stock, precios, envíos— con la información real de tu negocio.",
+            "Responde con la información real de tu negocio las preguntas de siempre: horarios, stock, precios y envíos.",
         },
         {
           title: "Búsqueda inteligente",
@@ -562,31 +562,31 @@ export const buildStages: BuildStage[] = [
             "Consultan el catálogo, el historial o un documento en lenguaje normal y reciben la respuesta al momento.",
         },
         {
-          title: "Acotado a tu información",
+          title: "Conectado a tu información",
           description:
-            "No es un asistente genérico: responde con tus productos, tus precios y tus políticas, y lo limitamos para que no invente.",
+            "Lo conectamos solo a tus productos, tus precios y tus políticas, y lo limitamos para que no responda lo que no sabe.",
         },
       ],
       outcomes: [
         {
           title: "Dejas de contestar lo mismo todo el día",
           description:
-            "Las preguntas repetidas se resuelven solas y tú entras cuando de verdad hay algo que decidir.",
+            "Las preguntas repetidas se resuelven solas y tú entras cuando hay algo que decidir.",
         },
         {
           title: "Atiendes a cualquier hora",
           description:
-            "La consulta de las once de la noche recibe respuesta a las once de la noche.",
+            "La consulta que entra un domingo a medianoche recibe respuesta en el momento.",
         },
         {
           title: "Tus clientes encuentran lo que buscan",
           description:
-            "Menos «no tengo eso» cuando en realidad sí lo tienes, solo que guardado con otro nombre.",
+            "Se acaba el «no tengo eso» cuando sí lo tienes, solo que guardado con otro nombre.",
         },
         {
           title: "Tu equipo arranca más rápido",
           description:
-            "Lo que antes era preguntarle al que sabe, ahora se consulta y se responde en el momento.",
+            "Dejan de esperar a que se desocupe el que sabe: consultan y siguen trabajando.",
         },
       ],
     },
@@ -613,7 +613,7 @@ export const buildStages: BuildStage[] = [
         {
           title: "Indicadores comerciales",
           description:
-            "Qué se vende, qué no, qué deja margen y qué cliente vuelve. Los números que mueven las decisiones.",
+            "Qué se vende, qué no, qué deja margen y qué cliente vuelve a comprar.",
         },
         {
           title: "Analítica web",
@@ -630,17 +630,17 @@ export const buildStages: BuildStage[] = [
         {
           title: "Sabes qué te deja ganancia",
           description:
-            "Dejas de asumir cuál es tu mejor producto y lo ves en los números.",
+            "Ves en los números cuál es tu mejor producto, que no siempre es el que más sale.",
         },
         {
           title: "Decides con datos, no a puro olfato",
           description:
-            "El olfato sigue sirviendo; la diferencia es que ahora tiene con qué contrastarse.",
+            "El olfato sigue sirviendo, pero ahora lo puedes contrastar con lo que pasó.",
         },
         {
           title: "Detectas problemas a tiempo",
           description:
-            "Una caída se nota la semana que pasa, no tres meses después cuando ya salió cara.",
+            "Una caída en las ventas se nota a la semana, cuando todavía puedes hacer algo.",
         },
         {
           title: "Inviertes donde sí rinde",
