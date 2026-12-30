@@ -90,7 +90,7 @@ export function Build() {
                 </div>
                 <Link
                   href={`/etapas/${stage.slug}`}
-                  className="self-start text-base underline underline-offset-4 hover:text-brand transition-colors"
+                  className="self-end sm:self-start text-base underline underline-offset-4 hover:text-brand transition-colors"
                 >
                   {buildContent.detailCta}
                 </Link>
@@ -98,7 +98,7 @@ export function Build() {
                   href={siteConfig.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="self-start mt-auto pt-2 inline-flex items-center gap-3 text-body font-semibold border-b-[3px] border-brand pb-2 hover:text-brand transition-colors"
+                  className="self-stretch sm:self-start mt-auto pt-2 inline-flex items-center justify-center gap-3 text-body font-semibold border-b-[3px] border-brand pb-2 hover:text-brand transition-colors"
                 >
                   <WhatsAppIcon className="h-6 w-6" />
                   {buildContent.cta}

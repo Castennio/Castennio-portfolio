@@ -331,7 +331,7 @@ export const buildContent = {
   detailCta: "Ver en detalle qué incluye",
   helperStrong: "¿No sabes cuál elegir?",
   helperText: " Descubre qué solución se adapta mejor a las necesidades de tu negocio. ",
-  helperCta: "Responder unas preguntas →",
+  helperCta: "Descubrir mi etapa →",
   helperHref: "/diagnostico",
 } as const;
 

@@ -34,9 +34,10 @@ export function About() {
 
           <Link
             href={aboutContent.ctaHref}
-            className="self-start text-body font-semibold border-b-[3px] border-brand pb-2 hover:text-brand transition-colors"
+            className="self-end sm:self-start text-body font-semibold border-b-[3px] border-brand pb-2 hover:text-brand transition-colors"
           >
             {aboutContent.cta}
+            <span aria-hidden="true"> →</span>
           </Link>
         </div>
       </div>
