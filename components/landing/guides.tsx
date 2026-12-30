@@ -25,7 +25,7 @@ export async function Guides() {
   const [featured, ...rest] = guides;
 
   return (
-    <section id="guias" className="bg-[#F3F3F3] py-16 md:py-24 px-4 sm:px-6">
+    <section id="guias" className="bg-[#F3F3F3] py-12 md:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-sans text-section">

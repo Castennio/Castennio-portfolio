@@ -1,4 +1,5 @@
 import Image from "next/image";
+import logoCastennio from "@/public/images/logo-texto-castennio.svg";
 import Link from "next/link";
 import { siteConfig, footerContent } from "@/lib/content/landing";
 
@@ -48,13 +49,13 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="bg-[#141414] text-white px-4 sm:px-6 pt-16 pb-10 md:pt-20">
+    <footer className="bg-[#141414] text-white px-4 sm:px-6 pt-12 pb-10 md:pt-20">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-10">
           {/* Marca y contacto */}
           <div className="md:max-w-xs">
             <Image
-              src="/images/logo-texto-castennio.svg"
+              src={logoCastennio}
               alt={siteConfig.name}
               width={140}
               height={53}
@@ -128,7 +129,7 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-sm text-white/50">
+        <div className="mt-8 md:mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-sm text-white/50">
           <p>{footerContent.copyright}</p>
           <p>{footerContent.tagline}</p>
         </div>

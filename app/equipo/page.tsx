@@ -6,7 +6,7 @@ import { Impulsa } from "@/components/landing/impulsa";
 
 export const metadata = {
   title: "Equipo | Castennio",
-  description: "Conoce al equipo detrás de Castennio y los proyectos que hemos desarrollado.",
+  description: "Conoce al equipo detrás de Castennio y las plataformas que hemos construido.",
 };
 
 export default function EquipoPage() {

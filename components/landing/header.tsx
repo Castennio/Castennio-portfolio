@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import logoCastennio from "@/public/images/logo-texto-castennio.svg";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,13 +38,13 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           : "bg-transparent border-transparent"
       }`}
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 py-2 flex items-center justify-between">
         <Link href="/" aria-label={siteConfig.name}>
           <Image
-            src="/images/logo-texto-castennio.svg"
+            src={logoCastennio}
             alt={siteConfig.name}
-            width={106}
-            height={40}
+            width={125}
+            height={46}
             priority
             unoptimized
           />
@@ -65,7 +66,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           <Button
             asChild
             size="sm"
-            className="hidden sm:inline-flex rounded-full bg-white text-black hover:bg-white/90"
+            className="boton-destello hidden sm:inline-flex rounded-full bg-brand text-brand-foreground hover:bg-brand/90"
           >
             <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">
               Solicitar cotización
@@ -98,7 +99,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
                     {link.label}
                   </Link>
                 ))}
-                <Button asChild className="mt-4 rounded-full bg-white text-black hover:bg-white/90">
+                <Button asChild className="boton-destello mt-4 rounded-full bg-brand text-brand-foreground hover:bg-brand/90">
                   <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">
                     Solicitar cotización
                   </a>

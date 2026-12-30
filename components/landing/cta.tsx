@@ -3,7 +3,7 @@ import { ctaContent, siteConfig } from "@/lib/content/landing";
 
 export function CTA() {
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6 bg-secondary">
+    <section className="py-12 md:py-24 px-4 sm:px-6 bg-secondary">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-section mb-4">
           {ctaContent.title}
