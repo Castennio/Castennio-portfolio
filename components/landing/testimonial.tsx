@@ -7,7 +7,7 @@ export function Testimonial() {
   const t = testimonials[0];
 
   return (
-    <section className="py-16 md:py-24 px-4 sm:px-6">
+    <section className="py-12 md:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-3xl text-center">
         <blockquote className="text-title mb-6">
           &ldquo;{t.quote}&rdquo;

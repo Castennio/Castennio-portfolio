@@ -9,6 +9,7 @@ import { Testimonial } from "@/components/landing/testimonial";
 import { FAQ } from "@/components/landing/faq";
 import { CTA } from "@/components/landing/cta";
 import { Footer } from "@/components/landing/footer";
+import { WhatsAppFab } from "@/components/landing/whatsapp";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
         <CTA />
       </main>
       <Footer />
+      <WhatsAppFab />
     </>
   );
 }

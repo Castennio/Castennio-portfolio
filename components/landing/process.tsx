@@ -19,7 +19,7 @@ function CheckIcon({ className }: { className?: string }) {
 
 export function Process() {
   return (
-    <section id="proceso" className="bg-background py-16 md:py-20 px-4 sm:px-6">
+    <section id="proceso" className="bg-background py-12 md:py-20 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <h2 className="font-sans text-section">
           {processContent.titleRegular}
@@ -50,9 +50,14 @@ export function Process() {
                 <h3 className="text-title">{step.title}</h3>
 
                 <div className="mt-6 grid gap-6 md:grid-cols-2 md:gap-8">
-                  {/* Lo que pone el cliente: compromiso, no entregable. Sin tarjeta. */}
-                  <div>
-                    <p className="text-label font-bold">{processContent.yourPartLabel}</p>
+                  {/* Lo que pone el cliente: compromiso, no entregable. Sin tarjeta.
+                      En movil va plegado: son 200px por paso de contenido que se
+                      consulta, no que vende. En md+ ::details-content lo abre y
+                      el summary deja de ser interactivo, asi que se ve igual que antes. */}
+                  <details className="details-abierto-md">
+                    <summary className="text-label font-bold cursor-pointer md:cursor-default">
+                      {processContent.yourPartLabel}
+                    </summary>
                     <ul className="mt-3 space-y-2.5">
                       {step.yourPart.map((item) => (
                         <li
@@ -64,7 +69,7 @@ export function Process() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+                  </details>
 
                   {/* Lo que recibe: tangible. Tarjeta blanca y checks ámbar. */}
                   <div className="bg-white border border-border rounded-[32px] md:rounded-[40px] p-6 md:p-7">

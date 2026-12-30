@@ -12,7 +12,7 @@ export const siteConfig = {
 export const navLinks = [
   { label: "Soluciones", href: "/#construimos" },
   { label: "Proceso", href: "/#proceso" },
-  { label: "Proyectos", href: "/#proyectos" },
+  { label: "Clientes", href: "/#proyectos" },
   { label: "Guías", href: "/guias" },
   { label: "FAQ", href: "/#faq" },
 ] as const;
@@ -24,7 +24,7 @@ export const heroContent = {
   subtitle:
     "Desarrollamos plataformas digitales para organizar procesos, conectar operaciones y mejorar la gestión de tu empresa.",
   cta: "Agenda una consulta gratuita",
-  secondaryCta: "Ver proyectos",
+  secondaryCta: "Ver nuestros clientes",
   backgroundImage: "/images/hero-castennio.png",
   mockupImage: "/images/hero-complementario.png",
   mockupImageAlt: "Panel administrable y catálogo digital desarrollados por Castennio",
@@ -94,7 +94,7 @@ export const processSteps: ProcessStep[] = [
     youGet: [
       "Una propuesta con alcance, cronograma y presupuesto.",
       "Una planificación de las funcionalidades.",
-      "Un prototipo en Figma cuando el proyecto lo requiere.",
+      "Un prototipo en Figma cuando hace falta.",
     ],
   },
   {
@@ -113,7 +113,7 @@ export const processSteps: ProcessStep[] = [
   },
   {
     number: "3",
-    title: "Después de finalizar el proyecto",
+    title: "Después de la entrega",
     // TODO: en Figma este "Por tu parte" repite el "Recibes" de la etapa 2 (nodo 30:15). Falta el copy real.
     yourPart: [
       "Avances funcionales durante el desarrollo.",
@@ -142,11 +142,12 @@ export type Project = {
 };
 
 export const projectsContent = {
-  // Figma dice "Proyectos desarrollado a"; corregida la concordancia.
-  titleRegular: "Proyectos desarrollados a",
-  titleStrong: " nuestros clientes",
-  cta: "Ver proyecto",
-  independentCta: "Ver también los proyectos que desarrollamos de forma independiente",
+  // El Figma decía "Proyectos desarrollado a". Se reemplaza entero: "proyecto"
+  // leía a trabajo universitario y la frase nominal pasiva, a memoria anual.
+  titleRegular: "Negocios que confían en ",
+  titleStrong: "Castennio",
+  cta: "Ver el sitio",
+  independentCta: "Mira también lo que el equipo construye por su cuenta",
   independentHref: "/equipo",
 } as const;
 
@@ -266,7 +267,7 @@ export const footerContent = {
     empresa: [
       { label: "Quiénes somos", href: "/#nosotros" },
       { label: "El equipo", href: "/equipo" },
-      { label: "Proyectos", href: "/#proyectos" },
+      { label: "Clientes", href: "/#proyectos" },
     ],
     soluciones: [
       { label: "Las cinco etapas", href: "/#construimos" },
@@ -361,7 +362,7 @@ export const buildStages: BuildStage[] = [
     includes:
       "Incluye: sitio web, catálogo digital, panel administrativo y gestión de contenido.",
     price: "Desde S/ 2,420 + IGV - varía según complejidad",
-    image: "/images/construimos-cms.png",
+    image: "/images/construimos-cms.jpeg",
     imageAlt: "Panel administrativo de productos en una laptop",
     detail: {
       deliverables: [
@@ -420,7 +421,7 @@ export const buildStages: BuildStage[] = [
       "Incluye: carrito de compras, pasarela de pagos, WhatsApp, formularios y gestión de prospectos.",
     price: "Desde S/ 1,120 + IGV",
     priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
-    image: "/images/construimos-conexion-comercial.png",
+    image: "/images/construimos-conexion-comercial.jpeg",
     imageAlt: "Tienda en línea y checkout móvil con pasarela de pagos",
     detail: {
       deliverables: [
@@ -483,7 +484,7 @@ export const buildStages: BuildStage[] = [
     includes:
       "Incluye: notificaciones automáticas, seguimiento de prospectos, flujos de trabajo e integraciones con otras plataformas.",
     price: "Desde S/ 420 + IGV - varía según complejidad",
-    image: "/images/construimos-automatizacion.png",
+    image: "/images/construimos-automatizacion.jpeg",
     imageAlt: "Panel de automatizaciones y flujos de trabajo en una laptop",
     detail: {
       deliverables: [
@@ -542,7 +543,7 @@ export const buildStages: BuildStage[] = [
       "Incluye: asistentes de atención, búsqueda inteligente de productos y herramientas de apoyo para trabajadores.",
     price: "Desde S/ 1,320 + IGV",
     priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
-    image: "/images/construimos-ia.png",
+    image: "/images/construimos-ia.jpeg",
     imageAlt: "Asistente de IA consultando el catálogo del negocio en laptop y móvil",
     detail: {
       deliverables: [
@@ -601,7 +602,7 @@ export const buildStages: BuildStage[] = [
       "Incluye: dashboards ejecutivos, indicadores comerciales, analítica web y reportes personalizados.",
     price: "Desde S/ 900 + IGV",
     priceNote: "Desde S/ 300 + IGV si ya implementaste etapas anteriores.",
-    image: "/images/construimos-analitica.png",
+    image: "/images/construimos-analitica.jpeg",
     imageAlt: "Dashboard de analítica ejecutiva en una laptop",
     detail: {
       deliverables: [

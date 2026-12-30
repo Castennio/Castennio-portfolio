@@ -10,7 +10,7 @@ import { faqItems } from "@/lib/content/landing";
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-16 md:py-24 px-4 sm:px-6">
+    <section id="faq" className="py-12 md:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl flex flex-col lg:flex-row gap-10 lg:gap-16">
         <div className="lg:w-2/5 shrink-0">
           <h2 className="text-section mb-3">
