@@ -776,43 +776,199 @@ export function TestimonialSection({ palette, industry, style }: SectionProps) {
   );
 }
 
-export function FooterSection({ palette, style, companyName }: SectionProps) {
+export function FooterSection({ palette, style, companyName, industry }: SectionProps) {
   const d = dn(companyName);
   const cr = c(style);
+  const year = new Date().getFullYear();
+  const svcs = industry.services;
 
+  const socials = (color: string) => (
+    <div className="flex gap-4">
+      {['M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z',
+        'M23 3a10.9 10.9 0 01-3.14 1.53A4.48 4.48 0 0012 7.5v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z',
+        'M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01M7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2z',
+      ].map((path, i) => (
+        <svg key={i} className="w-5 h-5 opacity-70 hover:opacity-100 transition-opacity cursor-pointer" fill="none" viewBox="0 0 24 24" stroke={color} strokeWidth={1.5}>
+          <path strokeLinecap="round" strokeLinejoin="round" d={path} />
+        </svg>
+      ))}
+    </div>
+  );
+
+  // minimalista — editorial, espacioso, línea fina
   if (style.navTheme === 'transparent') {
-    return <footer className="py-8 px-8 text-center border-t border-gray-100"><p className="text-sm text-gray-400">{d} &middot; &copy; 2024</p></footer>;
+    return (
+      <footer className="border-t border-gray-200">
+        <div className="px-8 lg:px-16 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div>
+            <p className="text-xl font-bold tracking-tight mb-3">{d}</p>
+            <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
+              Diseño y desarrollo web profesional para tu negocio.
+            </p>
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">Servicios</p>
+            <ul className="space-y-2">
+              {svcs.map((s, i) => (
+                <li key={i} className="text-sm text-gray-500 hover:text-gray-900 transition-colors cursor-pointer">{s}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-widest text-gray-400 mb-4">Contacto</p>
+            <ul className="space-y-2 text-sm text-gray-500">
+              <li>info@{d.toLowerCase().replace(/\s+/g, '')}.com</li>
+              <li>+51 999 999 999</li>
+              <li>Lima, Perú</li>
+            </ul>
+            <div className="mt-5">{socials('#9ca3af')}</div>
+          </div>
+        </div>
+        <div className="border-t border-gray-100 px-8 lg:px-16 py-5 flex flex-col sm:flex-row justify-between items-center gap-2">
+          <p className="text-xs text-gray-400">&copy; {year} {d}. Todos los derechos reservados.</p>
+          <div className="flex gap-4 text-xs text-gray-400">
+            <span className="hover:text-gray-600 cursor-pointer">Privacidad</span>
+            <span className="hover:text-gray-600 cursor-pointer">Términos</span>
+          </div>
+        </div>
+      </footer>
+    );
   }
 
+  // corporativo — oscuro, columnas, barra inferior con acento
   if (style.navTheme === 'dark') {
     return (
-      <footer className="py-6 px-8 lg:px-16" style={{ backgroundColor: palette.primaryDark }}>
-        <div className="flex justify-between items-center">
-          <span className="font-semibold text-white">{d}</span>
-          <p className="text-sm text-white/60">&copy; 2024</p>
+      <footer className="bg-[#111111]">
+        <div className="px-8 lg:px-16 py-14 grid grid-cols-1 md:grid-cols-4 gap-10">
+          <div className="md:col-span-1">
+            <p className="text-lg font-bold text-white mb-3">{d}</p>
+            <p className="text-sm text-white/50 leading-relaxed">
+              Soluciones profesionales que impulsan tu negocio al siguiente nivel.
+            </p>
+            <div className="mt-5">{socials('#ffffff')}</div>
+          </div>
+          <div>
+            <p className="text-sm font-semibold mb-4" style={{ color: palette.primary }}>Servicios</p>
+            <ul className="space-y-2.5">
+              {svcs.map((s, i) => (
+                <li key={i} className="text-sm text-white/40 hover:text-white transition-colors cursor-pointer">{s}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-semibold mb-4" style={{ color: palette.primary }}>Empresa</p>
+            <ul className="space-y-2.5 text-sm text-white/40">
+              <li className="hover:text-white transition-colors cursor-pointer">Sobre nosotros</li>
+              <li className="hover:text-white transition-colors cursor-pointer">Nuestro equipo</li>
+              <li className="hover:text-white transition-colors cursor-pointer">Casos de éxito</li>
+              <li className="hover:text-white transition-colors cursor-pointer">Blog</li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-semibold mb-4" style={{ color: palette.primary }}>Contacto</p>
+            <ul className="space-y-2.5 text-sm text-white/40">
+              <li>info@{d.toLowerCase().replace(/\s+/g, '')}.com</li>
+              <li>+51 999 999 999</li>
+              <li>Lima, Perú</li>
+            </ul>
+          </div>
+        </div>
+        <div className="px-8 lg:px-16 py-4 flex flex-col sm:flex-row justify-between items-center gap-2"
+             style={{ borderTop: `1px solid rgba(255,255,255,0.08)` }}>
+          <p className="text-xs text-white/40">&copy; {year} {d}. Todos los derechos reservados.</p>
+          <div className="flex gap-4 text-xs text-white/40">
+            <span className="hover:text-white/70 cursor-pointer">Privacidad</span>
+            <span className="hover:text-white/70 cursor-pointer">Términos</span>
+          </div>
         </div>
       </footer>
     );
   }
 
+  // creativo — gradiente superior, layout asimétrico, tipografía bold
   if (style.navTheme === 'light') {
     return (
-      <footer className="py-6 px-8 lg:px-16" style={{ borderTop: `3px solid`, borderImage: `linear-gradient(90deg, ${palette.primary}, ${palette.accent}) 1` }}>
-        <div className="flex justify-between items-center">
-          <span className="font-bold">{d}</span>
-          <p className="text-sm text-gray-500">&copy; 2024</p>
+      <footer>
+        <div className="h-1.5" style={{ background: `linear-gradient(90deg, ${palette.primary}, ${palette.accent})` }} />
+        <div className="bg-gray-50 px-8 lg:px-16 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1fr] gap-10">
+            <div>
+              <p className="text-2xl font-extrabold mb-2" style={{ color: palette.primaryDark }}>{d}</p>
+              <p className="text-sm text-gray-500 leading-relaxed max-w-sm mb-6">
+                Creatividad y tecnología al servicio de tu marca. Cada proyecto es único, como tú.
+              </p>
+              {socials(palette.primary)}
+            </div>
+            <div>
+              <p className="text-sm font-bold mb-4" style={{ color: palette.primary }}>Servicios</p>
+              <ul className="space-y-2.5">
+                {svcs.map((s, i) => (
+                  <li key={i} className="text-sm text-gray-500 hover:text-gray-800 transition-colors cursor-pointer flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: palette.accent }} />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="text-sm font-bold mb-4" style={{ color: palette.primary }}>Encuéntranos</p>
+              <ul className="space-y-2.5 text-sm text-gray-500">
+                <li>info@{d.toLowerCase().replace(/\s+/g, '')}.com</li>
+                <li>+51 999 999 999</li>
+                <li>Lima, Perú</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className="bg-gray-100 px-8 lg:px-16 py-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+          <p className="text-xs text-gray-400">&copy; {year} {d}</p>
+          <div className="flex gap-4 text-xs text-gray-400">
+            <span className="hover:text-gray-600 cursor-pointer">Política de privacidad</span>
+            <span className="hover:text-gray-600 cursor-pointer">Términos de servicio</span>
+          </div>
         </div>
       </footer>
     );
   }
 
-  // glass
+  // moderno — glass, blur, card flotante
   return (
-    <footer className="py-6 px-8 lg:px-16">
-      <div className={`${cr} p-6 border flex justify-between items-center`}
-           style={{ backgroundColor: 'rgba(255,255,255,0.6)', borderColor: `${palette.primary}15` }}>
-        <span className="font-semibold">{d}</span>
-        <p className="text-sm text-gray-500">&copy; 2024</p>
+    <footer className="px-6 lg:px-12 py-10" style={{ backgroundColor: `${palette.primary}08` }}>
+      <div className={`${cr} p-8 md:p-10 border backdrop-blur-sm`}
+           style={{ backgroundColor: 'rgba(255,255,255,0.7)', borderColor: `${palette.primary}20` }}>
+        <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr] gap-10">
+          <div>
+            <p className="text-lg font-bold mb-2">{d}</p>
+            <p className="text-sm text-gray-400 leading-relaxed max-w-xs">
+              Innovación y diseño moderno para una presencia digital que destaca.
+            </p>
+            <div className="mt-5">{socials(palette.primary)}</div>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: palette.primary }}>Nuestros servicios</p>
+            <ul className="space-y-2">
+              {svcs.map((s, i) => (
+                <li key={i} className="text-sm text-gray-500 hover:text-gray-800 transition-colors cursor-pointer">{s}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider mb-4" style={{ color: palette.primary }}>Contacto</p>
+            <ul className="space-y-2 text-sm text-gray-500">
+              <li>info@{d.toLowerCase().replace(/\s+/g, '')}.com</li>
+              <li>+51 999 999 999</li>
+              <li>Lima, Perú</li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-8 pt-5 flex flex-col sm:flex-row justify-between items-center gap-2"
+             style={{ borderTop: `1px solid ${palette.primary}15` }}>
+          <p className="text-xs text-gray-400">&copy; {year} {d}. Todos los derechos reservados.</p>
+          <div className="flex gap-4 text-xs text-gray-400">
+            <span className="hover:text-gray-600 cursor-pointer">Privacidad</span>
+            <span className="hover:text-gray-600 cursor-pointer">Términos</span>
+          </div>
+        </div>
       </div>
     </footer>
   );

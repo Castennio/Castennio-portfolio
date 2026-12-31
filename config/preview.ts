@@ -123,7 +123,7 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
       'Protección de tus derechos como trabajador o empleador.',
       'Constitución de empresas, fusiones y asesoría societaria.',
     ],
-    heroImage: '/images/ideas-negocio/abogado/abogados-hero.jpg',
+    heroImage: '/images/ideas-negocio/abogados/abogados-hero.jpg',
     serviceImages: [
       '/images/ideas-negocio/abogados/abogados-consultoria-legal.jpeg',
       '/images/ideas-negocio/abogados/abogados-litigios.jpeg',

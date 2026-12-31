@@ -7,6 +7,7 @@ import { Projects } from "@/components/landing/projects";
 import { Guides } from "@/components/landing/guides";
 import { Testimonial } from "@/components/landing/testimonial";
 import { FAQ } from "@/components/landing/faq";
+import { BuilderPromo } from "@/components/landing/builder-promo";
 import { CTA } from "@/components/landing/cta";
 import { Footer } from "@/components/landing/footer";
 import { WhatsAppFab } from "@/components/landing/whatsapp";
@@ -24,6 +25,7 @@ export default function Home() {
         <Guides />
         <Testimonial />
         <FAQ />
+        <BuilderPromo />
         <CTA />
       </main>
       <Footer />

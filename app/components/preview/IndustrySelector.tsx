@@ -71,8 +71,8 @@ function IndustryCard({
       className={`
         relative w-full text-left p-3 sm:p-5 rounded-lg sm:rounded-xl border transition-all duration-300
         ${isSelected
-          ? 'bg-white border-blue-500 shadow-lg shadow-blue-500/10'
-          : 'bg-white border-gray-200 hover:border-gray-300 hover:shadow-md'
+          ? 'bg-gray-800 border-blue-500 shadow-lg shadow-blue-500/10'
+          : 'bg-gray-800/60 border-gray-700 hover:border-gray-500 hover:shadow-md'
         }
       `}
     >
@@ -81,7 +81,7 @@ function IndustryCard({
         className={`
           absolute top-2 right-2 sm:top-4 sm:right-4 w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 transition-all duration-300
           flex items-center justify-center
-          ${isSelected ? 'border-blue-500 bg-blue-500' : 'border-gray-300'}
+          ${isSelected ? 'border-blue-500 bg-blue-500' : 'border-gray-600'}
         `}
       >
         {isSelected && (
@@ -95,7 +95,7 @@ function IndustryCard({
       <div
         className={`
           w-9 h-9 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center mb-2 sm:mb-4 transition-colors
-          ${isSelected ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-600'}
+          ${isSelected ? 'bg-blue-500/20 text-blue-400' : 'bg-gray-700 text-gray-400'}
         `}
       >
         <div className="scale-75 sm:scale-100">
@@ -104,7 +104,7 @@ function IndustryCard({
       </div>
 
       {/* Name */}
-      <h3 className={`font-medium text-xs sm:text-base leading-tight ${isSelected ? 'text-blue-600' : 'text-gray-900'}`}>
+      <h3 className={`font-medium text-xs sm:text-base leading-tight ${isSelected ? 'text-blue-400' : 'text-gray-200'}`}>
         {industry.name}
       </h3>
     </button>
@@ -115,12 +115,12 @@ export default function IndustrySelector({ selected, onSelect }: IndustrySelecto
   return (
     <div className="space-y-3 sm:space-y-4">
       <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
           <span className="text-blue-600 font-semibold text-xs sm:text-sm">1</span>
         </div>
         <div>
-          <h2 className="text-base sm:text-lg font-medium text-gray-900">Tipo de negocio</h2>
-          <p className="text-xs sm:text-sm text-gray-500">Selecciona la industria</p>
+          <h2 className="text-base sm:text-lg font-medium text-white">Tipo de negocio</h2>
+          <p className="text-xs sm:text-sm text-gray-400">Selecciona la industria</p>
         </div>
       </div>
 

@@ -45,7 +45,7 @@ function StyleCard({
         relative w-full text-left rounded-lg sm:rounded-xl border-2 transition-all duration-300 overflow-hidden
         ${isSelected
           ? 'border-blue-500 shadow-lg shadow-blue-500/10'
-          : 'border-gray-200 hover:border-gray-300 hover:shadow-md'
+          : 'border-gray-700 hover:border-gray-500 hover:shadow-md'
         }
       `}
     >
@@ -89,8 +89,8 @@ function StyleCard({
         <div
           className={`
             absolute top-2 right-2 sm:top-3 sm:right-3 w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 transition-all duration-300
-            flex items-center justify-center bg-white
-            ${isSelected ? 'border-blue-500' : 'border-gray-300'}
+            flex items-center justify-center bg-gray-800
+            ${isSelected ? 'border-blue-500' : 'border-gray-600'}
           `}
         >
           {isSelected && (
@@ -100,11 +100,11 @@ function StyleCard({
       </div>
 
       {/* Text content */}
-      <div className="p-2.5 sm:p-4 bg-white">
-        <h3 className={`font-medium text-sm sm:text-base mb-0.5 sm:mb-1 ${isSelected ? 'text-blue-600' : 'text-gray-900'}`}>
+      <div className="p-2.5 sm:p-4 bg-gray-800/60">
+        <h3 className={`font-medium text-sm sm:text-base mb-0.5 sm:mb-1 ${isSelected ? 'text-blue-400' : 'text-gray-200'}`}>
           {style.name}
         </h3>
-        <p className="text-xs sm:text-sm text-gray-500 leading-snug line-clamp-2">
+        <p className="text-xs sm:text-sm text-gray-400 leading-snug line-clamp-2">
           {style.description}
         </p>
       </div>
@@ -116,12 +116,12 @@ export default function StyleSelector({ selected, onSelect }: StyleSelectorProps
   return (
     <div className="space-y-3 sm:space-y-4">
       <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
-          <span className="text-blue-600 font-semibold text-xs sm:text-sm">2</span>
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+          <span className="text-blue-400 font-semibold text-xs sm:text-sm">2</span>
         </div>
         <div>
-          <h2 className="text-base sm:text-lg font-medium text-gray-900">Estilo de diseño</h2>
-          <p className="text-xs sm:text-sm text-gray-500">Personalidad visual de tu web</p>
+          <h2 className="text-base sm:text-lg font-medium text-white">Estilo de diseño</h2>
+          <p className="text-xs sm:text-sm text-gray-400">Personalidad visual de tu web</p>
         </div>
       </div>
 

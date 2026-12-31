@@ -162,26 +162,26 @@ export default function PreviewConfigurator() {
       </header>
 
       {/* Collapsible Config */}
-      <div className="bg-white border-b border-gray-200">
+      <div className="bg-gray-900 border-b border-gray-800">
         <div className="mx-auto px-4 sm:px-8 lg:px-12">
           <button
             onClick={() => setConfigOpen(!configOpen)}
             className="w-full py-3 flex items-center justify-between text-left"
           >
             <div>
-              <span className="text-sm font-semibold text-gray-900">Configuración</span>
+              <span className="text-sm font-semibold text-white">Configuración</span>
               {!configOpen && isReady && (
-                <span className="text-xs text-gray-500 ml-3">
+                <span className="text-xs text-gray-400 ml-3">
                   {industryConfig?.name} · {styleConfig?.name} · {config.companyName || 'Sin nombre'}
                 </span>
               )}
             </div>
-            <svg className={`w-5 h-5 text-gray-400 transition-transform ${configOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className={`w-5 h-5 text-gray-500 transition-transform ${configOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
           {configOpen && (
-            <div className="pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-gray-100 pt-4">
+            <div className="pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-gray-800 pt-4">
               <IndustrySelector selected={config.industry} onSelect={handleIndustrySelect} />
               <StyleSelector selected={config.style} onSelect={handleStyleSelect} />
               <CompanyInput value={config.companyName} onChange={handleCompanyNameChange} />
