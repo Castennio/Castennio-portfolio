@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "motion-framer": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "2e05ad07a17ba0a77a65653e2e6994ca33e6e59cff0a3a09fcd45d6a4976a6ea",
+      "skillPath": ".claude/skills/motion-framer/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "9fd42b262389ec3bf42be149437823e98263c308323e44cebf33a2fe28c4eeb4",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

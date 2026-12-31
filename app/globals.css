@@ -286,3 +286,23 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .boton-destello::after { animation: none; opacity: 0; }
 }
+
+/* Preview builder custom cursor */
+.preview-cursor { cursor: none !important; }
+.preview-cursor * { cursor: none !important; }
+@keyframes cursor-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.85; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0) rotate(var(--tw-rotate, 0deg)); }
+  50% { transform: translateY(-15px) rotate(var(--tw-rotate, 0deg)); }
+}
+@keyframes grow-line {
+  from { width: 0; }
+  to { width: 48px; }
+}
