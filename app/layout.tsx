@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -39,6 +40,7 @@ export default function RootLayout({
       className={`${schibsted.variable} antialiased`}
     >
       <body className="font-sans">{children}</body>
+      <GoogleAnalytics gaId="G-FYNSB90VXK" />
     </html>
   );
 }

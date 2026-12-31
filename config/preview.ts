@@ -12,6 +12,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Sabores que conquistan',
     heroSubtitle: 'Disfruta de la mejor gastronomía en {companyName}',
     services: ['Menú del día', 'Reservaciones', 'Delivery', 'Eventos privados'],
+    serviceDescriptions: [
+      'Platos renovados cada día con ingredientes frescos de temporada a un precio especial.',
+      'Reserva tu mesa en línea y asegura el mejor ambiente para tu ocasión.',
+      'Recibe tus platos favoritos en la puerta de tu casa, frescos y a tiempo.',
+      'Celebra cumpleaños, aniversarios y reuniones corporativas con menú personalizado.',
+    ],
     ctaText: 'Reservar mesa',
     stats: [
       { value: '500+', label: 'Platos servidos/mes' },
@@ -27,6 +33,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Nuestro Menú',
     extraSectionItems: ['Entradas', 'Platos fuertes', 'Postres', 'Bebidas'],
+    extraSectionDescriptions: [
+      'Ceviches, carpaccios y sabores frescos para abrir tu experiencia.',
+      'Carnes, pastas y platos de autor preparados con ingredientes de temporada.',
+      'Creaciones dulces artesanales que cierran cada visita con broche de oro.',
+      'Cócteles de autor, vinos seleccionados y bebidas sin alcohol.',
+    ],
+    heroImage: '/images/ideas-negocio/restaurante/restaurante-hero.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/restaurante/restaurante-menu-dia.jpg',
+      '/images/ideas-negocio/restaurante/restaurante-reservacion.jpg',
+      '/images/ideas-negocio/restaurante/restaurante-delivery.jpeg',
+      '/images/ideas-negocio/restaurante/restaurante-evento-privado.jpeg',
+    ],
   },
   clinica: {
     id: 'clinica',
@@ -35,6 +54,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Tu salud, nuestra prioridad',
     heroSubtitle: 'Atención médica de calidad en {companyName}',
     services: ['Consultas médicas', 'Exámenes', 'Especialidades', 'Emergencias'],
+    serviceDescriptions: [
+      'Diagnóstico integral con médicos certificados y atención personalizada.',
+      'Laboratorio propio con resultados rápidos y tecnología de punta.',
+      'Más de 20 especialidades médicas bajo un mismo techo.',
+      'Atención de urgencias las 24 horas con equipo especializado.',
+    ],
     ctaText: 'Agendar cita',
     stats: [
       { value: '20+', label: 'Especialistas' },
@@ -50,6 +75,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Especialidades',
     extraSectionItems: ['Medicina general', 'Pediatría', 'Cardiología', 'Dermatología'],
+    extraSectionDescriptions: [
+      'Diagnóstico integral y seguimiento personalizado para toda la familia.',
+      'Atención especializada para el crecimiento y bienestar de tus hijos.',
+      'Prevención, diagnóstico y tratamiento de enfermedades del corazón.',
+      'Cuidado experto de la piel con tecnología de vanguardia.',
+    ],
+    heroImage: '/images/ideas-negocio/clinica/clinica-hero.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/clinica/clinica-consulta-medica.jpeg',
+      '/images/ideas-negocio/clinica/clinica-examenes.jpg',
+      '/images/ideas-negocio/clinica/clinica-especialidades.jpeg',
+      '/images/ideas-negocio/clinica/clinica-emergencias.jpeg',
+    ],
   },
   abogado: {
     id: 'abogado',
@@ -58,6 +96,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Defendemos tus derechos',
     heroSubtitle: 'Asesoría legal profesional en {companyName}',
     services: ['Consultoría legal', 'Litigios', 'Contratos', 'Asesoría empresarial'],
+    serviceDescriptions: [
+      'Orientación jurídica clara y estratégica para tomar las mejores decisiones.',
+      'Representación legal efectiva en tribunales con alto índice de éxito.',
+      'Redacción y revisión de contratos que protegen tus intereses.',
+      'Acompañamiento legal integral para el crecimiento de tu empresa.',
+    ],
     ctaText: 'Consulta gratis',
     stats: [
       { value: '500+', label: 'Casos ganados' },
@@ -73,6 +117,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Áreas de Práctica',
     extraSectionItems: ['Derecho civil', 'Derecho penal', 'Derecho laboral', 'Derecho comercial'],
+    extraSectionDescriptions: [
+      'Contratos, sucesiones y resolución de disputas entre particulares.',
+      'Defensa penal estratégica con experiencia en tribunales.',
+      'Protección de tus derechos como trabajador o empleador.',
+      'Constitución de empresas, fusiones y asesoría societaria.',
+    ],
+    heroImage: '/images/ideas-negocio/abogados/abogados-hero.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/abogados/abogados-consultoria-legal.jpeg',
+      '/images/ideas-negocio/abogados/abogados-litigios.jpeg',
+      '/images/ideas-negocio/abogados/abogados-contratos.jpeg',
+      '/images/ideas-negocio/abogados/abogados-asesoria-empresarial.jpeg',
+    ],
   },
   'tienda-ropa': {
     id: 'tienda-ropa',
@@ -81,6 +138,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Tu estilo, tu esencia',
     heroSubtitle: 'Descubre las últimas tendencias en {companyName}',
     services: ['Colección mujer', 'Colección hombre', 'Accesorios', 'Temporada'],
+    serviceDescriptions: [
+      'Vestidos, blusas y prendas que combinan tendencia con comodidad.',
+      'Camisas, pantalones y outfits para cada estilo y ocasión.',
+      'Bolsos, joyería y complementos que elevan cualquier look.',
+      'Lo último de cada temporada con descuentos exclusivos por lanzamiento.',
+    ],
     ctaText: 'Ver catálogo',
     stats: [
       { value: '1000+', label: 'Productos' },
@@ -96,6 +159,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Categorías',
     extraSectionItems: ['Casual', 'Formal', 'Deportivo', 'Accesorios'],
+    extraSectionDescriptions: [
+      'Prendas cómodas y versátiles para el día a día con estilo propio.',
+      'Trajes, camisas y vestidos para ocasiones que importan.',
+      'Ropa técnica y athleisure para un estilo de vida activo.',
+      'Bolsos, cinturones, joyería y complementos que completan tu look.',
+    ],
+    heroImage: '/images/ideas-negocio/tienda-ropa/tienda-ropa-hero-2.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/tienda-ropa/tienda-ropa-mujer.jpg',
+      '/images/ideas-negocio/tienda-ropa/tienda-ropa-hombre.jpg',
+      '/images/ideas-negocio/tienda-ropa/tienda-ropa-accesorios.jpeg',
+      '/images/ideas-negocio/tienda-ropa/tienda-ropa-temporada.jpeg',
+    ],
   },
   inmobiliaria: {
     id: 'inmobiliaria',
@@ -104,6 +180,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Encuentra tu hogar ideal',
     heroSubtitle: 'Las mejores propiedades con {companyName}',
     services: ['Venta', 'Alquiler', 'Proyectos nuevos', 'Asesoría'],
+    serviceDescriptions: [
+      'Encuentra tu propiedad ideal con acompañamiento de principio a fin.',
+      'Departamentos y casas en alquiler en las mejores ubicaciones.',
+      'Acceso exclusivo a proyectos en preventa con precios de lanzamiento.',
+      'Te guiamos en cada paso: financiamiento, legal y mudanza.',
+    ],
     ctaText: 'Ver propiedades',
     stats: [
       { value: '200+', label: 'Propiedades' },
@@ -119,6 +201,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Tipos de Propiedad',
     extraSectionItems: ['Casas', 'Departamentos', 'Oficinas', 'Terrenos'],
+    extraSectionDescriptions: [
+      'Residencias familiares en las mejores zonas con acabados de primera.',
+      'Desde estudios hasta penthouses con amenidades completas.',
+      'Espacios corporativos modernos en ubicaciones estratégicas.',
+      'Lotes para desarrollo residencial, comercial o industrial.',
+    ],
+    heroImage: '/images/ideas-negocio/inmobiliaria/inmobiliaria-hero.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/inmobiliaria/inmobiliaria-venta.jpeg',
+      '/images/ideas-negocio/inmobiliaria/inmobiliaria-alquiler.jpeg',
+      '/images/ideas-negocio/inmobiliaria/inmobiliaria-proyectos-nuevos.jpeg',
+      '/images/ideas-negocio/inmobiliaria/inmobiliaria-asesoria.jpeg',
+    ],
   },
   'venta-autos': {
     id: 'venta-autos',
@@ -127,6 +222,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Tu próximo auto te espera',
     heroSubtitle: 'Los mejores vehículos en {companyName}',
     services: ['Autos nuevos', 'Seminuevos', 'Financiamiento', 'Garantía'],
+    serviceDescriptions: [
+      'Modelos del año con equipamiento completo y precio de agencia.',
+      'Vehículos inspeccionados con historial verificado y garantía incluida.',
+      'Crédito directo con tasas competitivas y aprobación en 24 horas.',
+      'Cobertura de 2 años en motor y transmisión para tu tranquilidad.',
+    ],
     ctaText: 'Ver inventario',
     stats: [
       { value: '300+', label: 'Vehículos disponibles' },
@@ -142,6 +243,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Marcas Disponibles',
     extraSectionItems: ['Toyota', 'Honda', 'Hyundai', 'Kia'],
+    extraSectionDescriptions: [
+      'Sedanes, SUVs y pickups con la confiabilidad que Toyota garantiza.',
+      'Eficiencia y tecnología japonesa en cada modelo.',
+      'Diseño moderno y garantía extendida a precio competitivo.',
+      'Vehículos versátiles con la mejor relación calidad-precio.',
+    ],
+    heroImage: '/images/ideas-negocio/carro/carro-hero.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/carro/carro-carros-nuevos.jpeg',
+      '/images/ideas-negocio/carro/carro-seminuevo.jpeg',
+      '/images/ideas-negocio/carro/carro-financiamiento.jpeg',
+      '/images/ideas-negocio/carro/carro-garantia.jpeg',
+    ],
   },
   gimnasio: {
     id: 'gimnasio',
@@ -150,6 +264,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Transforma tu cuerpo',
     heroSubtitle: 'Alcanza tus metas fitness en {companyName}',
     services: ['Membresías', 'Clases grupales', 'Entrenadores', 'Nutrición'],
+    serviceDescriptions: [
+      'Planes flexibles con acceso ilimitado a todas las áreas y equipos.',
+      'Más de 50 clases semanales: CrossFit, yoga, spinning y más.',
+      'Entrenadores certificados que diseñan tu rutina personalizada.',
+      'Planes alimenticios adaptados a tus metas y estilo de vida.',
+    ],
     ctaText: 'Inscríbete hoy',
     stats: [
       { value: '2000+', label: 'Miembros activos' },
@@ -165,6 +285,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Clases Populares',
     extraSectionItems: ['CrossFit', 'Spinning', 'Yoga', 'Zumba'],
+    extraSectionDescriptions: [
+      'Entrenamiento funcional de alta intensidad para superar tus límites.',
+      'Cardio intenso sobre bicicleta con música y energía grupal.',
+      'Flexibilidad, equilibrio y conexión mente-cuerpo en cada sesión.',
+      'Baile, ritmo y diversión para quemar calorías sin darte cuenta.',
+    ],
+    heroImage: '/images/ideas-negocio/gym/gym-hero.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/gym/gym-membresia.jpeg',
+      '/images/ideas-negocio/gym/gym-clases-grupales.jpg',
+      '/images/ideas-negocio/gym/gym-entrenador.jpg',
+      '/images/ideas-negocio/gym/gym-nutricion.jpeg',
+    ],
   },
   veterinaria: {
     id: 'veterinaria',
@@ -173,6 +306,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Cuidamos a tu mejor amigo',
     heroSubtitle: 'Atención veterinaria de confianza en {companyName}',
     services: ['Consultas', 'Vacunación', 'Cirugías', 'Peluquería'],
+    serviceDescriptions: [
+      'Revisión completa con diagnóstico preciso y trato cariñoso.',
+      'Esquemas de vacunación actualizados para proteger a tu mascota.',
+      'Procedimientos quirúrgicos seguros con monitoreo post-operatorio.',
+      'Baño, corte y cuidado estético para que tu mascota luzca increíble.',
+    ],
     ctaText: 'Agendar cita',
     stats: [
       { value: '5000+', label: 'Mascotas atendidas' },
@@ -188,6 +327,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Servicios para Mascotas',
     extraSectionItems: ['Perros', 'Gatos', 'Aves', 'Animales exóticos'],
+    extraSectionDescriptions: [
+      'Consultas, vacunas, cirugías y planes de salud para tu perro.',
+      'Atención felina especializada en un ambiente libre de estrés.',
+      'Diagnóstico y tratamiento para loros, canarios y aves ornamentales.',
+      'Reptiles, roedores y fauna exótica con veterinarios certificados.',
+    ],
+    heroImage: '/images/ideas-negocio/veterinaria/veterinaria-hero.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/veterinaria/veterinaria-consulta.jpeg',
+      '/images/ideas-negocio/veterinaria/veterinaria-vacunacion.jpeg',
+      '/images/ideas-negocio/veterinaria/veterinaria-cirugia.jpeg',
+      '/images/ideas-negocio/veterinaria/veterinaria-peluqueria.jpeg',
+    ],
   },
   generico: {
     id: 'generico',
@@ -196,6 +348,12 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     heroTitle: 'Soluciones a tu medida',
     heroSubtitle: 'Bienvenido a {companyName}',
     services: ['Servicio 1', 'Servicio 2', 'Servicio 3', 'Servicio 4'],
+    serviceDescriptions: [
+      'Solución principal adaptada a las necesidades de tu negocio.',
+      'Complemento estratégico que potencia tus resultados.',
+      'Soporte continuo para mantener la operación funcionando.',
+      'Servicio adicional diseñado para escalar tu crecimiento.',
+    ],
     ctaText: 'Contáctanos',
     stats: [
       { value: '10+', label: 'Años de experiencia' },
@@ -211,6 +369,19 @@ export const INDUSTRIES: Record<IndustryId, IndustryConfig> = {
     },
     extraSectionTitle: 'Nuestras Soluciones',
     extraSectionItems: ['Consultoría', 'Implementación', 'Soporte', 'Capacitación'],
+    extraSectionDescriptions: [
+      'Análisis estratégico y diagnóstico para potenciar tu negocio.',
+      'Desarrollo e integración de soluciones a la medida de tu operación.',
+      'Asistencia técnica continua para mantener todo funcionando.',
+      'Programas de formación para que tu equipo domine las herramientas.',
+    ],
+    heroImage: '/images/ideas-negocio/otros-negocios/co-working-hero.jpg',
+    serviceImages: [
+      '/images/ideas-negocio/otros-negocios/otro-servicio-1.jpeg',
+      '/images/ideas-negocio/otros-negocios/otro-servicio-2.jpeg',
+      '/images/ideas-negocio/otros-negocios/otro-servicio-3.jpeg',
+      '/images/ideas-negocio/otros-negocios/otro-servicio-4.jpeg',
+    ],
   },
 };
 
@@ -225,6 +396,10 @@ export const STYLES: Record<StyleId, StyleConfig> = {
     description: 'Limpio, espacioso, enfocado en el contenido',
     borderRadius: 'none',
     buttonStyle: 'outline',
+    navTheme: 'transparent',
+    heroLayout: 'centered',
+    cardVariant: 'flat',
+    sectionStyle: 'clean',
   },
   corporativo: {
     id: 'corporativo',
@@ -232,6 +407,10 @@ export const STYLES: Record<StyleId, StyleConfig> = {
     description: 'Profesional, confiable, estructurado',
     borderRadius: 'sm',
     buttonStyle: 'solid',
+    navTheme: 'dark',
+    heroLayout: 'split',
+    cardVariant: 'elevated',
+    sectionStyle: 'alternating',
   },
   creativo: {
     id: 'creativo',
@@ -239,6 +418,10 @@ export const STYLES: Record<StyleId, StyleConfig> = {
     description: 'Atrevido, dinámico, memorable',
     borderRadius: 'full',
     buttonStyle: 'gradient',
+    navTheme: 'light',
+    heroLayout: 'bold-bg',
+    cardVariant: 'gradient-accent',
+    sectionStyle: 'bold',
   },
   moderno: {
     id: 'moderno',
@@ -246,6 +429,10 @@ export const STYLES: Record<StyleId, StyleConfig> = {
     description: 'Elegante, actual, sofisticado',
     borderRadius: 'lg',
     buttonStyle: 'solid',
+    navTheme: 'glass',
+    heroLayout: 'gradient-bg',
+    cardVariant: 'glass',
+    sectionStyle: 'layered',
   },
 };
 

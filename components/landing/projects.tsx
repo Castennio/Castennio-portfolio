@@ -41,7 +41,7 @@ function Meta({ project }: { project: Project }) {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="self-start mt-6 text-body font-semibold border-b-[3px] border-brand pb-1 hover:text-brand transition-colors"
+          className="self-end sm:self-start mt-6 text-body font-semibold border-b-[3px] border-brand pb-1 hover:text-brand transition-colors"
         >
           {projectsContent.cta}
         </a>

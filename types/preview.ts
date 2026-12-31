@@ -40,6 +40,10 @@ export interface IndustryConfig {
   testimonial: IndustryTestimonial;
   extraSectionTitle: string;
   extraSectionItems: string[];
+  extraSectionDescriptions?: string[];
+  serviceDescriptions?: string[];
+  heroImage?: string;
+  serviceImages?: string[];
 }
 
 export interface StyleConfig {
@@ -48,6 +52,10 @@ export interface StyleConfig {
   description: string;
   borderRadius: 'none' | 'sm' | 'md' | 'lg' | 'full';
   buttonStyle: 'solid' | 'outline' | 'gradient';
+  navTheme: 'transparent' | 'dark' | 'light' | 'glass';
+  heroLayout: 'centered' | 'split' | 'bold-bg' | 'gradient-bg';
+  cardVariant: 'flat' | 'elevated' | 'gradient-accent' | 'glass';
+  sectionStyle: 'clean' | 'alternating' | 'bold' | 'layered';
 }
 
 export interface ColorPalette {
@@ -69,3 +77,4 @@ export interface PreviewConfig {
   primaryColor: string;
   palette: ColorPalette | null;
 }
+

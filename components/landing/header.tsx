@@ -66,10 +66,11 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
           <Button
             asChild
             size="sm"
-            className="boton-destello hidden sm:inline-flex rounded-full bg-brand text-brand-foreground hover:bg-brand/90"
+            className="boton-destello rounded-full bg-brand text-brand-foreground hover:bg-brand/90"
           >
             <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">
-              Solicitar cotización
+              <span className="sm:hidden">Cotizar</span>
+              <span className="hidden sm:inline">Solicitar cotización</span>
             </a>
           </Button>
 
