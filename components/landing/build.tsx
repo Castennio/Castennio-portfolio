@@ -3,6 +3,7 @@ import Link from "next/link";
 import { buildContent, buildStages, siteConfig } from "@/lib/content/landing";
 import { symptoms } from "@/lib/content/diagnostico";
 import { WhatsAppIcon } from "./whatsapp";
+import { FadeIn } from "./fade-in";
 
 export function Build() {
   return (
@@ -24,7 +25,7 @@ export function Build() {
           {buildStages.map((stage, i) => {
             const symptom = symptoms.find((s) => s.stage === i);
             return (
-            <div
+            <FadeIn
               key={stage.badge}
               className="relative flex w-[88%] shrink-0 snap-start flex-col md:w-auto md:min-h-[591px]"
             >
@@ -104,7 +105,7 @@ export function Build() {
                   {buildContent.cta}
                 </a>
               </div>
-            </div>
+            </FadeIn>
             );
           })}
         </div>

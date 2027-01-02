@@ -42,9 +42,17 @@ export default async function GuiaPage({ params }: Params) {
   const guide = await getGuideBySlug((await params).slug);
   if (!guide) notFound();
 
-  // El cuerpo lo escribe el admin autenticado desde el panel, no visitantes.
-  // ponytail: sin sanitizar; añadir DOMPurify si algún día escriben terceros.
   const html = await marked.parse(guide.body);
+
+  const allGuides = await listPublishedGuides();
+  const related = allGuides
+    .filter((g) => g.slug !== guide.slug && g.category === guide.category)
+    .slice(0, 2);
+  const fallback =
+    related.length < 2
+      ? allGuides.filter((g) => g.slug !== guide.slug && !related.some((r) => r.slug === g.slug)).slice(0, 2 - related.length)
+      : [];
+  const relatedGuides = [...related, ...fallback];
 
   const displayDate = guide.updatedAt ?? guide.publishedAt;
   const dateLabel = guide.updatedAt ? 'Actualizado' : 'Publicado';
@@ -117,6 +125,29 @@ export default async function GuiaPage({ params }: Params) {
             ← Ver todas las guías
           </Link>
         </article>
+
+        {relatedGuides.length > 0 && (
+          <section className="mx-auto max-w-3xl px-6 sm:px-10 md:px-16 py-12 md:py-16">
+            <h2 className="text-xl font-bold mb-6">Sigue leyendo</h2>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {relatedGuides.map((g) => (
+                <Link
+                  key={g.slug}
+                  href={`/guias/${g.slug}`}
+                  className="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-6 md:p-8 flex flex-col hover:shadow-md transition-shadow"
+                >
+                  {g.category && (
+                    <span className="text-sm font-bold text-muted-foreground">{g.category}</span>
+                  )}
+                  <h3 className="mt-2 text-lg font-bold leading-snug">{g.title}</h3>
+                  <span className="self-start mt-auto pt-4 text-sm font-semibold border-b-2 border-brand pb-0.5 hover:text-brand transition-colors">
+                    Leer la guía
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
       <Footer />
     </>
