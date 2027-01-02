@@ -8,23 +8,11 @@ interface StyleSelectorProps {
   onSelect: (styleId: StyleId) => void;
 }
 
-const styleVisuals: Record<StyleId, { gradient: string; pattern: string }> = {
-  minimalista: {
-    gradient: 'from-gray-50 to-gray-100',
-    pattern: 'border-gray-200',
-  },
-  corporativo: {
-    gradient: 'from-blue-50 to-indigo-100',
-    pattern: 'border-blue-200',
-  },
-  creativo: {
-    gradient: 'from-pink-50 via-purple-50 to-indigo-100',
-    pattern: 'border-purple-200',
-  },
-  moderno: {
-    gradient: 'from-slate-50 to-zinc-100',
-    pattern: 'border-slate-200',
-  },
+const styleVisuals: Record<StyleId, { gradient: string }> = {
+  minimalista: { gradient: 'from-gray-50 to-gray-100' },
+  corporativo: { gradient: 'from-blue-50 to-indigo-50' },
+  creativo: { gradient: 'from-pink-50 via-purple-50 to-indigo-50' },
+  moderno: { gradient: 'from-slate-50 to-zinc-100' },
 };
 
 function StyleCard({
@@ -42,16 +30,14 @@ function StyleCard({
     <button
       onClick={onSelect}
       className={`
-        relative w-full text-left rounded-lg sm:rounded-xl border-2 transition-all duration-300 overflow-hidden
+        relative w-full text-left rounded-xl border transition-all duration-200 overflow-hidden
         ${isSelected
-          ? 'border-blue-500 shadow-lg shadow-blue-500/10'
-          : 'border-gray-700 hover:border-gray-500 hover:shadow-md'
+          ? 'border-brand shadow-md shadow-brand/10 ring-1 ring-brand/30'
+          : 'border-white/10 hover:border-white/20'
         }
       `}
     >
-      {/* Visual preview area */}
       <div className={`h-16 sm:h-24 bg-gradient-to-br ${visual.gradient} p-3 sm:p-4 relative`}>
-        {/* Style-specific visual elements */}
         {style.id === 'minimalista' && (
           <div className="space-y-1.5 sm:space-y-2">
             <div className="w-10 sm:w-16 h-1 sm:h-1.5 bg-gray-300 rounded-none" />
@@ -85,26 +71,24 @@ function StyleCard({
           </div>
         )}
 
-        {/* Selection indicator */}
         <div
           className={`
-            absolute top-2 right-2 sm:top-3 sm:right-3 w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 transition-all duration-300
+            absolute top-2 right-2 sm:top-3 sm:right-3 w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-full border-2 transition-all duration-200
             flex items-center justify-center bg-gray-800
-            ${isSelected ? 'border-blue-500' : 'border-gray-600'}
+            ${isSelected ? 'border-brand' : 'border-white/30'}
           `}
         >
           {isSelected && (
-            <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-blue-500" />
+            <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-brand" />
           )}
         </div>
       </div>
 
-      {/* Text content */}
-      <div className="p-2.5 sm:p-4 bg-gray-800/60">
-        <h3 className={`font-medium text-sm sm:text-base mb-0.5 sm:mb-1 ${isSelected ? 'text-blue-400' : 'text-gray-200'}`}>
+      <div className="p-2.5 sm:p-4 bg-white/5">
+        <h3 className={`font-semibold text-sm sm:text-[15px] mb-0.5 ${isSelected ? 'text-white' : 'text-white/70'}`}>
           {style.name}
         </h3>
-        <p className="text-xs sm:text-sm text-gray-400 leading-snug line-clamp-2">
+        <p className="text-xs text-white/40 leading-snug line-clamp-2">
           {style.description}
         </p>
       </div>
@@ -114,18 +98,16 @@ function StyleCard({
 
 export default function StyleSelector({ selected, onSelect }: StyleSelectorProps) {
   return (
-    <div className="space-y-3 sm:space-y-4">
-      <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
-          <span className="text-blue-400 font-semibold text-xs sm:text-sm">2</span>
-        </div>
+    <div>
+      <div className="flex items-center gap-2.5 mb-4 sm:mb-5">
+        <span className="flex items-center justify-center w-6 h-6 rounded-full bg-brand text-[11px] font-bold text-black">2</span>
         <div>
-          <h2 className="text-base sm:text-lg font-medium text-white">Estilo de diseño</h2>
-          <p className="text-xs sm:text-sm text-gray-400">Personalidad visual de tu web</p>
+          <h2 className="text-sm sm:text-[15px] font-semibold text-white">Estilo de diseño</h2>
+          <p className="text-xs text-white/40">Personalidad visual de tu web</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:gap-4">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3">
         {STYLE_LIST.map((style) => (
           <StyleCard
             key={style.id}

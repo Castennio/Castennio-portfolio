@@ -21,7 +21,8 @@ export function WhatsAppFab() {
       aria-label="Escríbenos por WhatsApp"
       className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 place-items-center rounded-full bg-brand text-brand-foreground shadow-lg shadow-black/25 transition-transform active:scale-95"
     >
-      <WhatsAppIcon className="size-7" />
+      <span className="absolute inset-0 rounded-full bg-brand animate-[fab-ping_2.5s_ease-out_infinite]" />
+      <WhatsAppIcon className="relative size-7" />
     </a>
   );
 }

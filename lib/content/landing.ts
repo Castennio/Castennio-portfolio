@@ -319,6 +319,10 @@ export type BuildStage = {
     deliverables: Benefit[];
     /** Lo que cambia en el negocio una vez que está funcionando. */
     outcomes: Benefit[];
+    /** Comparación antes/después (opcional). */
+    beforeAfter?: { before: { task: string; time: string }[]; after: { task: string; time: string }[] };
+    /** Trabajo técnico detrás de cada entregable (opcional). */
+    techStack?: { title: string; tag: string; detail: string }[];
   };
 };
 
@@ -361,7 +365,8 @@ export const buildStages: BuildStage[] = [
       "Organiza la información de tu negocio en una plataforma propia. Administra productos, categorías, imágenes y contenido desde un panel diseñado para tu forma de trabajar.",
     includes:
       "Incluye: sitio web, catálogo digital, panel administrativo y gestión de contenido.",
-    price: "Desde S/ 2,420 + IGV - varía según complejidad",
+    price: "Desde S/ 895/mes + IGV",
+    priceNote: "2 cuotas mensuales · varía según complejidad",
     image: "/images/construimos-cms.jpeg",
     imageAlt: "Panel administrativo de productos en una laptop",
     detail: {
@@ -419,8 +424,8 @@ export const buildStages: BuildStage[] = [
       "Convierte tu plataforma en un canal de ventas. Facilita las compras, los pagos, las consultas y las solicitudes de cotización para conectar tu negocio con sus clientes.",
     includes:
       "Incluye: carrito de compras, pasarela de pagos, WhatsApp, formularios y gestión de prospectos.",
-    price: "Desde S/ 1,120 + IGV",
-    priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
+    price: "Desde S/ 1,290 + IGV",
+    priceNote: "Desde S/ 690 + IGV si ya implementaste la etapa anterior.",
     image: "/images/construimos-conexion-comercial.jpeg",
     imageAlt: "Tienda en línea y checkout móvil con pasarela de pagos",
     detail: {
@@ -483,52 +488,100 @@ export const buildStages: BuildStage[] = [
       "Reduce tareas repetitivas y optimiza la gestión de tu negocio. Conectamos tus herramientas y automatizamos procesos para que la información fluya y tu equipo pueda enfocarse en lo importante.",
     includes:
       "Incluye: notificaciones automáticas, seguimiento de prospectos, flujos de trabajo e integraciones con otras plataformas.",
-    price: "Desde S/ 420 + IGV - varía según complejidad",
+    price: "Desde S/ 790 + IGV - varía según complejidad",
     image: "/images/construimos-automatizacion.jpeg",
     imageAlt: "Panel de automatizaciones y flujos de trabajo en una laptop",
     detail: {
       deliverables: [
         {
-          title: "Notificaciones automáticas",
+          title: "Notificaciones automáticas por WhatsApp y email",
           description:
-            "Tu cliente recibe la confirmación de su pedido y tú el aviso del movimiento. Nadie tiene que escribirlo a mano.",
+            "Conectamos la API oficial de WhatsApp Business (requiere verificación de Meta) y un servicio de email transaccional. Cada pedido, reserva o formulario dispara confirmaciones instantáneas al cliente y avisos internos a tu equipo.",
         },
         {
-          title: "Seguimiento de prospectos",
+          title: "Secuencias de seguimiento multi-paso",
           description:
-            "Al que preguntó y no compró le llega un recordatorio a los días. Tú no tienes que llevar la cuenta.",
+            "No es un solo mensaje: se diseñan cadenas completas. Si el cliente responde, se activa una ruta; si no responde en 48 horas, se envía un recordatorio diferente. Cada secuencia se personaliza por tipo de servicio.",
         },
         {
-          title: "Flujos de trabajo",
+          title: "Flujos de trabajo con triggers y condiciones",
           description:
-            "Las tareas que hoy haces a mano cada mañana se configuran una vez y después corren solas.",
+            "Cada acción en tu web dispara eventos que se conectan con el sistema de mensajería. Se configuran reglas de tiempo, condiciones de activación y prioridades para que nada se ejecute fuera de contexto.",
         },
         {
-          title: "Integraciones",
+          title: "Reportes automáticos semanales",
           description:
-            "Tu plataforma conversa con las herramientas que ya usas, para que no tengas que copiar la misma información dos veces.",
+            "Consultas programadas a tu base de datos que agrupan ventas, clientes nuevos y métricas clave. Se generan cada lunes y se envían por email con gráficos listos para revisar.",
+        },
+        {
+          title: "Integraciones con tus herramientas",
+          description:
+            "Tu plataforma se conecta vía API con las herramientas que ya usas. Un dato se registra una vez y aparece donde lo necesites, sin copiar ni pegar entre sistemas.",
         },
       ],
       outcomes: [
         {
-          title: "Recuperas horas de tu semana",
+          title: "Recuperas ~12 horas por semana",
           description:
-            "Las horas que hoy se van en tareas repetitivas tu equipo las usa en atender y vender.",
+            "Las horas que hoy se van en confirmar pedidos, enviar comprobantes, hacer seguimiento y armar reportes las usa tu equipo en atender y vender.",
         },
         {
-          title: "La información deja de copiarse a mano",
+          title: "90% menos seguimientos olvidados",
           description:
-            "Un dato se registra una vez y aparece en todos lados. Se acaban los errores de tipeo y las versiones que no coinciden.",
+            "Los avisos salen solos a la hora que corresponde. Cada prospecto que preguntó y no compró recibe su recordatorio, aunque ese día esté todo el mundo ocupado.",
         },
         {
-          title: "Nada se queda sin respuesta",
+          title: "3x más respuestas a consultas",
           description:
-            "Los avisos salen solos a la hora que corresponde, aunque ese día esté todo el mundo ocupado.",
+            "Los clientes que antes no se atendían (fines de semana, horario de cierre, días llenos) ahora reciben respuesta inmediata. El sistema trabaja 24/7.",
         },
         {
           title: "El negocio no depende de que alguien se acuerde",
           description:
-            "El proceso queda escrito. Si entra alguien nuevo al equipo, sigue funcionando igual.",
+            "El proceso queda programado. Si entra alguien nuevo al equipo, todo sigue funcionando igual. Sin capacitación extra, sin errores humanos.",
+        },
+      ],
+      beforeAfter: {
+        before: [
+          { task: "Confirmar pedido al cliente", time: "5-10 min" },
+          { task: "Enviar comprobante por email", time: "3-5 min" },
+          { task: "Hacer seguimiento post-venta", time: "10-15 min" },
+          { task: "Recordar citas o entregas pendientes", time: "5-8 min" },
+          { task: "Armar reporte semanal de ventas", time: "30-45 min" },
+        ],
+        after: [
+          { task: "Confirmación instantánea al cliente", time: "0 seg" },
+          { task: "Comprobante enviado automáticamente", time: "0 seg" },
+          { task: "Seguimiento enviado al 3er día", time: "0 seg" },
+          { task: "Recordatorio programado sin falta", time: "0 seg" },
+          { task: "Reporte generado cada lunes", time: "0 seg" },
+        ],
+      },
+      techStack: [
+        {
+          title: "WhatsApp Business API",
+          tag: "Integración API",
+          detail: "Conexión con la API oficial de Meta. Requiere verificación de empresa, configuración de webhook, plantillas de mensaje aprobadas por Meta y manejo de sesiones de 24 horas.",
+        },
+        {
+          title: "Secuencias condicionales",
+          tag: "Lógica de negocio",
+          detail: "Cadenas de seguimiento con bifurcaciones: si el cliente responde se activa una ruta, si no responde en 48h se envía un recordatorio diferente. Se diseñan por tipo de servicio.",
+        },
+        {
+          title: "Sistema de eventos y triggers",
+          tag: "Event-driven",
+          detail: "Cada acción en tu web (pedido, reserva, formulario) dispara eventos que se conectan con el sistema de mensajería. Se configuran reglas de tiempo, condiciones y prioridades.",
+        },
+        {
+          title: "Reportes con consultas programadas",
+          tag: "Datos + cron jobs",
+          detail: "Consultas automáticas a la base de datos que agrupan ventas, clientes nuevos y métricas clave. Se ejecutan semanalmente y se envían formateados con gráficos.",
+        },
+        {
+          title: "Alertas internas al equipo",
+          tag: "Webhooks",
+          detail: "Sistema de notificaciones internas: cuando entra un pedido urgente o un cliente VIP escribe, tu equipo recibe aviso inmediato por el canal que elija.",
         },
       ],
     },
@@ -541,8 +594,8 @@ export const buildStages: BuildStage[] = [
       "Incorpora asistentes inteligentes que consultan la información de tu negocio, ayudan a tus clientes y facilitan el trabajo de tu equipo. Aprovecha la IA para brindar respuestas y agilizar tareas.",
     includes:
       "Incluye: asistentes de atención, búsqueda inteligente de productos y herramientas de apoyo para trabajadores.",
-    price: "Desde S/ 1,320 + IGV",
-    priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
+    price: "Desde S/ 1,690 + IGV",
+    priceNote: "Desde S/ 790 + IGV si ya implementaste la etapa anterior.",
     image: "/images/construimos-ia.jpeg",
     imageAlt: "Asistente de IA consultando el catálogo del negocio en laptop y móvil",
     detail: {
@@ -600,8 +653,8 @@ export const buildStages: BuildStage[] = [
       "Transforma los datos de tu negocio en información útil para tomar mejores decisiones. Analiza tus ventas, consultas y comportamiento de tus clientes para identificar oportunidades de crecimiento.",
     includes:
       "Incluye: dashboards ejecutivos, indicadores comerciales, analítica web y reportes personalizados.",
-    price: "Desde S/ 900 + IGV",
-    priceNote: "Desde S/ 300 + IGV si ya implementaste etapas anteriores.",
+    price: "Desde S/ 1,290 + IGV",
+    priceNote: "Desde S/ 490 + IGV si ya implementaste etapas anteriores.",
     image: "/images/construimos-analitica.jpeg",
     imageAlt: "Dashboard de analítica ejecutiva en una laptop",
     detail: {

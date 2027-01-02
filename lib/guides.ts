@@ -9,6 +9,7 @@ export interface Guide {
   category: string | null;
   published: boolean;
   publishedAt: string | null;
+  updatedAt: string | null;
   /** Minutos estimados, derivados del cuerpo. No se almacena. */
   readingTime: number;
 }
@@ -62,6 +63,7 @@ function toGuide(row: any): Guide {
     category: row.category,
     published: row.published,
     publishedAt: row.published_at,
+    updatedAt: row.updated_at ?? null,
     readingTime: readingTimeOf(row.body ?? ''),
   };
 }

@@ -31,7 +31,7 @@ export function StageDetail({ stage }: { stage: BuildStage }) {
 
             <ul className="mt-10 grid gap-5 md:grid-cols-2">
               {signals.map((signal) => (
-                <li key={signal.id} className="rounded-[32px] bg-[#F3F3F3] p-6 md:p-7">
+                <li key={signal.id} className="rounded-[32px] bg-[#F3F3F3] dark:bg-[#111] p-6 md:p-7">
                   <span aria-hidden className="block h-px w-8 bg-brand" />
                   <p className="mt-4 text-note">«{signal.text}»</p>
                 </li>
@@ -48,7 +48,7 @@ export function StageDetail({ stage }: { stage: BuildStage }) {
         </section>
       )}
 
-      <section className="bg-[#F3F3F3] px-4 sm:px-6 py-16 md:py-20">
+      <section className="bg-[#F3F3F3] dark:bg-[#111] px-4 sm:px-6 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
           <SectionHeading title={c.deliverablesTitle} subtitle={c.deliverablesSubtitle} />
 
@@ -56,7 +56,7 @@ export function StageDetail({ stage }: { stage: BuildStage }) {
             {stage.detail.deliverables.map((item) => (
               <li
                 key={item.title}
-                className="bg-white rounded-[32px] p-6 md:p-8 flex gap-4"
+                className="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-6 md:p-8 flex gap-4"
               >
                 <Check className="mt-1 size-5 flex-none text-brand" aria-hidden />
                 <div>
@@ -68,6 +68,81 @@ export function StageDetail({ stage }: { stage: BuildStage }) {
           </ul>
         </div>
       </section>
+
+      {/* Before vs After */}
+      {stage.detail.beforeAfter && (
+        <section className="px-4 sm:px-6 py-16 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <SectionHeading title="Antes vs. Después" subtitle="Lo que hoy haces a mano y cuánto tiempo te toma, comparado con lo que hace el sistema." />
+
+            <div className="mt-10 grid md:grid-cols-2 gap-6">
+              <div className="rounded-[32px] border border-border overflow-hidden">
+                <div className="px-6 py-4 bg-[#F3F3F3] dark:bg-[#111] border-b border-border flex items-center gap-2">
+                  <span className="text-lg">🐌</span>
+                  <p className="font-semibold">Sin automatización</p>
+                </div>
+                <div className="bg-background">
+                  {stage.detail.beforeAfter.before.map((s, i) => (
+                    <div key={i} className="flex items-center justify-between px-6 py-4 border-b border-border last:border-0">
+                      <p className="text-note">{s.task}</p>
+                      <span className="text-sm font-mono text-red-500 bg-red-50 dark:bg-red-950/30 px-2.5 py-1 rounded-md shrink-0 ml-4">{s.time}</span>
+                    </div>
+                  ))}
+                  <div className="px-6 py-4 flex items-center justify-between bg-[#F3F3F3] dark:bg-[#111]">
+                    <span className="text-sm text-muted-foreground">Tiempo total por pedido:</span>
+                    <span className="font-bold text-red-500">~53-83 min</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-[32px] border-2 border-brand overflow-hidden">
+                <div className="px-6 py-4 bg-brand/10 border-b border-brand/20 flex items-center gap-2">
+                  <span className="text-lg">⚡</span>
+                  <p className="font-semibold text-brand">Con automatización</p>
+                </div>
+                <div className="bg-background">
+                  {stage.detail.beforeAfter.after.map((s, i) => (
+                    <div key={i} className="flex items-center justify-between px-6 py-4 border-b border-border last:border-0">
+                      <p className="text-note">{s.task}</p>
+                      <span className="text-sm font-mono text-brand bg-brand/10 px-2.5 py-1 rounded-md shrink-0 ml-4">{s.time}</span>
+                    </div>
+                  ))}
+                  <div className="px-6 py-4 flex items-center justify-between bg-brand/5">
+                    <span className="text-sm text-muted-foreground">Tiempo total por pedido:</span>
+                    <span className="font-bold text-brand">0 min · automático</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Tech Stack */}
+      {stage.detail.techStack && (
+        <section className="bg-[#F3F3F3] dark:bg-[#111] px-4 sm:px-6 py-16 md:py-20">
+          <div className="mx-auto max-w-6xl">
+            <SectionHeading title="Qué construimos por detrás" subtitle="El trabajo técnico que tu cliente no ve pero que hace funcionar todo." />
+
+            <div className="mt-10 space-y-4">
+              {stage.detail.techStack.map((t, i) => (
+                <div key={i} className="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-6 md:p-8 flex gap-5">
+                  <div className="w-10 h-10 rounded-xl bg-brand flex-shrink-0 flex items-center justify-center text-black text-sm font-bold">
+                    {String(i + 1).padStart(2, '0')}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <h3 className="text-subtitle">{t.title}</h3>
+                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-md bg-brand/10 text-brand">{t.tag}</span>
+                    </div>
+                    <p className="text-note text-muted-foreground">{t.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="px-4 sm:px-6 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">

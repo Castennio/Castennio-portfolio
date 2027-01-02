@@ -11,6 +11,7 @@ import IndustrySelector from './IndustrySelector';
 import StyleSelector from './StyleSelector';
 import CompanyInput from './CompanyInput';
 import ColorPicker from './ColorPicker';
+import { ThemeToggle } from '@/components/landing/theme-toggle';
 import {
   NavbarSection, HeroSection, ServicesSection, StatsSection, IndustrySection, TestimonialSection, FooterSection,
   Stage2Content, Stage3Content, Stage4Content, Stage5Content,
@@ -144,9 +145,9 @@ export default function PreviewConfigurator() {
   const hasSearch = activeStages.has(4);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#111]">
       {/* Header */}
-      <header className="bg-gray-950 sticky top-0 z-30">
+      <header className="bg-[#1A1A1A] sticky top-0 z-30">
         <div className="px-4 sm:px-6 py-3 flex items-center justify-between">
           <a href="/" className="flex items-center gap-1.5 text-white/70 hover:text-white transition-colors">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -154,34 +155,39 @@ export default function PreviewConfigurator() {
             </svg>
             <span className="font-medium text-sm">Volver</span>
           </a>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
             <h1 className="text-sm font-semibold text-white">Arma tu sitio</h1>
             <img src="/images/logo-castennio-fondo-transparente-icono-negro.png" alt="Castennio" className="w-7 h-6 invert brightness-200" />
           </div>
         </div>
       </header>
 
-      {/* Collapsible Config */}
-      <div className="bg-gray-900 border-b border-gray-800">
+      {/* Collapsible Config — always dark so it reads as a control bar */}
+      <div className="bg-[#1A1A1A] border-b border-white/10 shadow-lg">
         <div className="mx-auto px-4 sm:px-8 lg:px-12">
           <button
             onClick={() => setConfigOpen(!configOpen)}
-            className="w-full py-3 flex items-center justify-between text-left"
+            className="w-full py-3.5 flex items-center justify-between text-left"
           >
-            <div>
+            <div className="flex items-center gap-2.5">
+              <svg className="w-5 h-5 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.241-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 010-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.28z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
               <span className="text-sm font-semibold text-white">Configuración</span>
               {!configOpen && isReady && (
-                <span className="text-xs text-gray-400 ml-3">
+                <span className="text-xs text-white/50 ml-1">
                   {industryConfig?.name} · {styleConfig?.name} · {config.companyName || 'Sin nombre'}
                 </span>
               )}
             </div>
-            <svg className={`w-5 h-5 text-gray-500 transition-transform ${configOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg className={`w-5 h-5 text-white/40 transition-transform ${configOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
           {configOpen && (
-            <div className="pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-gray-800 pt-4">
+            <div className="pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 border-t border-white/10 pt-5">
               <IndustrySelector selected={config.industry} onSelect={handleIndustrySelect} />
               <StyleSelector selected={config.style} onSelect={handleStyleSelect} />
               <CompanyInput value={config.companyName} onChange={handleCompanyNameChange} />
@@ -197,9 +203,9 @@ export default function PreviewConfigurator() {
       </div>
 
       {/* Sticky Stage Bar */}
-      <div className="bg-white/90 backdrop-blur-sm border-b border-gray-100 sticky top-[53px] z-20">
+      <div className="bg-white/90 dark:bg-[#1A1A1A]/90 backdrop-blur-sm border-b border-gray-100 dark:border-white/10 sticky top-[53px] z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 overflow-x-auto">
-          <span className="text-xs text-gray-400 flex-shrink-0 mr-1">Etapas:</span>
+          <span className="text-xs text-gray-400 dark:text-white/40 flex-shrink-0 mr-1">Etapas:</span>
           {STAGE_META.map((m) => {
             const on = activeStages.has(m.stage);
             return (
@@ -207,12 +213,12 @@ export default function PreviewConfigurator() {
                 key={m.stage}
                 onClick={() => toggleStage(m.stage)}
                 className={`flex-shrink-0 px-3 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap ${
-                  on ? 'text-white shadow-sm' : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                  on ? 'text-white shadow-sm' : 'bg-gray-100 dark:bg-white/10 text-gray-500 dark:text-white/50 hover:bg-gray-200 dark:hover:bg-white/15'
                 } ${m.stage === 1 ? 'cursor-default' : ''}`}
                 style={on ? { backgroundColor: m.color } : undefined}
                 title={m.title}
               >
-                {m.badge.replace('ETAPA ', '')} — {m.title}
+                {m.badge.replace('ETAPA ', '')} · {m.title}
               </button>
             );
           })}
@@ -223,18 +229,18 @@ export default function PreviewConfigurator() {
       {!isReady || !sectionProps ? (
         <div className="flex items-center justify-center py-40">
           <div className="text-center">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-200 flex items-center justify-center">
-              <svg className="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gray-200 dark:bg-white/10 flex items-center justify-center">
+              <svg className="w-8 h-8 text-gray-400 dark:text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
-            <p className="text-gray-500 font-medium">Vista previa</p>
-            <p className="text-gray-400 text-sm mt-1">Elige industria y estilo para ver tu sitio</p>
+            <p className="text-gray-500 dark:text-white/60 font-medium">Vista previa</p>
+            <p className="text-gray-400 dark:text-white/40 text-sm mt-1">Elige industria y estilo para ver tu sitio</p>
           </div>
         </div>
       ) : (
-        <div ref={previewRef} className={`min-h-screen ${sectionProps.style.id === 'minimalista' ? 'bg-white' : 'bg-gray-50'} text-gray-900 relative preview-cursor`}>
+        <div ref={previewRef} className={`min-h-screen ${sectionProps.style.id === 'minimalista' ? 'bg-white dark:bg-[#141414]' : 'bg-gray-50 dark:bg-[#111]'} text-gray-900 dark:text-white relative preview-cursor`}>
           <PreviewCursor containerRef={previewRef} />
           {/* Stage 1 — always visible */}
           <NavbarSection {...sectionProps} hasSearch={hasSearch} />

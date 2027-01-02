@@ -38,7 +38,15 @@ export default function RootLayout({
     <html
       lang="es"
       className={`${schibsted.variable} antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(t==null&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="font-sans">{children}</body>
       <GoogleAnalytics gaId="G-FYNSB90VXK" />
     </html>
