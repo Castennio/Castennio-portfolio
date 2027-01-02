@@ -36,12 +36,12 @@ export function Process() {
               {i < processSteps.length - 1 && (
                 <span
                   aria-hidden
-                  className="absolute left-5 md:left-[31px] -translate-x-1/2 top-12 md:top-[70px] bottom-2 w-0.5 bg-[#C8C8C8]"
+                  className="absolute left-5 md:left-[31px] -translate-x-1/2 top-12 md:top-[70px] bottom-2 w-0.5 bg-[#C8C8C8] dark:bg-[#444]"
                 />
               )}
 
               <div className="relative flex-none w-10 md:w-[62px]">
-                <span className="relative z-10 grid place-items-center size-10 md:size-[62px] rounded-full bg-black text-white text-lg md:text-xl">
+                <span className="relative z-10 grid place-items-center size-10 md:size-[62px] rounded-full bg-black dark:bg-white text-white dark:text-black text-lg md:text-xl">
                   {step.number}
                 </span>
               </div>
@@ -64,7 +64,7 @@ export function Process() {
                           key={item}
                           className="flex gap-3 text-note text-muted-foreground"
                         >
-                          <span aria-hidden className="mt-3 h-px w-3 flex-none bg-[#C8C8C8]" />
+                          <span aria-hidden className="mt-3 h-px w-3 flex-none bg-[#C8C8C8] dark:bg-[#444]" />
                           {item}
                         </li>
                       ))}
@@ -72,7 +72,7 @@ export function Process() {
                   </details>
 
                   {/* Lo que recibe: tangible. Tarjeta blanca y checks ámbar. */}
-                  <div className="bg-white border border-border rounded-[32px] md:rounded-[40px] p-6 md:p-7">
+                  <div className="bg-white dark:bg-[#1E1E1E] border border-border rounded-[32px] md:rounded-[40px] p-6 md:p-7">
                     <p className="text-label font-bold">{processContent.youGetLabel}</p>
                     <ul className="mt-3 space-y-2.5">
                       {step.youGet.map((item) => (

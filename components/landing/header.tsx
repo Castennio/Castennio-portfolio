@@ -8,6 +8,7 @@ import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { siteConfig, navLinks } from "@/lib/content/landing";
+import { ThemeToggle } from "./theme-toggle";
 
 /**
  * `overlay`: el header se monta encima del contenido (sólo el landing, cuyo
@@ -63,6 +64,7 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           <Button
             asChild
             size="sm"

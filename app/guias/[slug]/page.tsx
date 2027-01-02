@@ -30,6 +30,14 @@ export async function generateMetadata({ params }: Params) {
   };
 }
 
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString('es-PE', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+
 export default async function GuiaPage({ params }: Params) {
   const guide = await getGuideBySlug((await params).slug);
   if (!guide) notFound();
@@ -38,30 +46,64 @@ export default async function GuiaPage({ params }: Params) {
   // ponytail: sin sanitizar; añadir DOMPurify si algún día escriben terceros.
   const html = await marked.parse(guide.body);
 
-  const meta = [
-    guide.category,
-    guide.publishedAt
-      ? new Date(guide.publishedAt).toLocaleDateString('es-PE', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-        })
-      : null,
-    `${guide.readingTime} min de lectura`,
-  ].filter(Boolean);
+  const displayDate = guide.updatedAt ?? guide.publishedAt;
+  const dateLabel = guide.updatedAt ? 'Actualizado' : 'Publicado';
 
   return (
     <>
       <Header />
-      <main className="pt-16">
-        <article className="mx-auto max-w-3xl px-4 sm:px-6 py-16 md:py-24">
-          <p className="text-sm font-bold text-muted-foreground">{meta.join(' · ')}</p>
+      <main className="bg-[#F3F3F3] dark:bg-[#0a0a0a] pt-16 min-h-screen">
+        <article className="mx-auto max-w-3xl bg-white dark:bg-[#141414] px-6 sm:px-10 md:px-16 py-16 md:py-24 shadow-sm">
+          {/* Breadcrumbs */}
+          <nav aria-label="Ubicación" className="mb-6 text-sm text-muted-foreground">
+            <ol className="flex flex-wrap items-center gap-1">
+              <li><Link href="/guias" className="hover:text-brand transition-colors">Guías</Link></li>
+              {guide.category && (
+                <>
+                  <li aria-hidden className="opacity-40">/</li>
+                  <li>{guide.category}</li>
+                </>
+              )}
+              <li aria-hidden className="opacity-40">/</li>
+              <li className="text-foreground font-medium truncate max-w-[250px] sm:max-w-none">{guide.title}</li>
+            </ol>
+          </nav>
+
+          {/* Meta: fecha prominente + tiempo de lectura + categoría */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            {displayDate && (
+              <span className="font-bold text-muted-foreground">
+                {dateLabel} el {formatDate(displayDate)}
+              </span>
+            )}
+            <span className="text-muted-foreground/50">·</span>
+            <span className="text-muted-foreground">{guide.readingTime} min de lectura</span>
+            {guide.category && (
+              <>
+                <span className="text-muted-foreground/50">·</span>
+                <span className="inline-block rounded-full bg-brand/10 px-3 py-0.5 text-xs font-semibold text-brand">
+                  {guide.category}
+                </span>
+              </>
+            )}
+          </div>
+
           <h1 className="mt-4 font-sans text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight">
             {guide.title}
           </h1>
           <p className="mt-6 text-lg md:text-xl leading-relaxed text-muted-foreground">
             {guide.excerpt}
           </p>
+
+          {/* Transparencia: quién escribe y por qué */}
+          <div className="mt-8 flex items-start gap-3 rounded-2xl bg-[#F7F7F7] dark:bg-[#1a1a1a] p-4 text-sm leading-relaxed text-muted-foreground">
+            <span className="mt-0.5 shrink-0 text-base" aria-hidden>📌</span>
+            <p>
+              Esta guía es de <strong className="text-foreground">Castennio</strong>.
+              Desarrollamos plataformas web para negocios en Perú.
+              Los datos tienen fuentes enlazadas para que verifiques por tu cuenta.
+            </p>
+          </div>
 
           <div
             className="guide-body mt-12"

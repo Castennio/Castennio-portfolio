@@ -3,14 +3,16 @@ import { guidesContent } from '@/lib/content/landing';
 import { listPublishedGuides, type Guide } from '@/lib/guides';
 
 function Meta({ guide, className }: { guide: Guide; className: string }) {
+  const displayDate = guide.updatedAt ?? guide.publishedAt;
+  const dateLabel = guide.updatedAt ? 'Actualizado' : '';
   const parts = [
     guide.category,
-    guide.publishedAt
-      ? new Date(guide.publishedAt).toLocaleDateString('es-PE', {
+    displayDate
+      ? `${dateLabel} ${new Date(displayDate).toLocaleDateString('es-PE', {
           day: 'numeric',
           month: 'long',
           year: 'numeric',
-        })
+        })}`.trim()
       : null,
     `${guide.readingTime} min de lectura`,
   ].filter(Boolean);
@@ -25,7 +27,7 @@ export async function Guides() {
   const [featured, ...rest] = guides;
 
   return (
-    <section id="guias" className="bg-[#F3F3F3] py-12 md:py-24 px-4 sm:px-6">
+    <section id="guias" className="bg-[#F3F3F3] dark:bg-[#111] py-12 md:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="font-sans text-section">
@@ -65,13 +67,13 @@ export async function Guides() {
                 <Link
                   key={guide.id}
                   href={`/guias/${guide.slug}`}
-                  className="bg-white rounded-[40px] p-8 md:p-10 flex flex-col text-[#3B3B3B] hover:shadow-md transition-shadow"
+                  className="bg-white dark:bg-[#1E1E1E] rounded-[40px] p-8 md:p-10 flex flex-col text-[#3B3B3B] dark:text-[#CFCFCF] hover:shadow-md transition-shadow"
                 >
                   <Meta guide={guide} className="text-lg font-bold" />
-                  <h3 className="mt-4 text-title text-black">
+                  <h3 className="mt-4 text-title text-black dark:text-white">
                     {guide.title}
                   </h3>
-                  <span className="self-start mt-auto pt-6 text-body font-semibold border-b-[3px] border-brand pb-1 text-black">
+                  <span className="self-start mt-auto pt-6 text-body font-semibold border-b-[3px] border-brand pb-1 text-black dark:text-white">
                     {guidesContent.cta}
                   </span>
                 </Link>

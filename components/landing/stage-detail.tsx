@@ -31,7 +31,7 @@ export function StageDetail({ stage }: { stage: BuildStage }) {
 
             <ul className="mt-10 grid gap-5 md:grid-cols-2">
               {signals.map((signal) => (
-                <li key={signal.id} className="rounded-[32px] bg-[#F3F3F3] p-6 md:p-7">
+                <li key={signal.id} className="rounded-[32px] bg-[#F3F3F3] dark:bg-[#111] p-6 md:p-7">
                   <span aria-hidden className="block h-px w-8 bg-brand" />
                   <p className="mt-4 text-note">«{signal.text}»</p>
                 </li>
@@ -48,7 +48,7 @@ export function StageDetail({ stage }: { stage: BuildStage }) {
         </section>
       )}
 
-      <section className="bg-[#F3F3F3] px-4 sm:px-6 py-16 md:py-20">
+      <section className="bg-[#F3F3F3] dark:bg-[#111] px-4 sm:px-6 py-16 md:py-20">
         <div className="mx-auto max-w-6xl">
           <SectionHeading title={c.deliverablesTitle} subtitle={c.deliverablesSubtitle} />
 
@@ -56,7 +56,7 @@ export function StageDetail({ stage }: { stage: BuildStage }) {
             {stage.detail.deliverables.map((item) => (
               <li
                 key={item.title}
-                className="bg-white rounded-[32px] p-6 md:p-8 flex gap-4"
+                className="bg-white dark:bg-[#1E1E1E] rounded-[32px] p-6 md:p-8 flex gap-4"
               >
                 <Check className="mt-1 size-5 flex-none text-brand" aria-hidden />
                 <div>

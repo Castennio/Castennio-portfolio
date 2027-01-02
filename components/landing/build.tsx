@@ -6,7 +6,7 @@ import { WhatsAppIcon } from "./whatsapp";
 
 export function Build() {
   return (
-    <section id="construimos" className="bg-[#F3F3F3] py-12 md:py-20 px-4 sm:px-6">
+    <section id="construimos" className="bg-[#F3F3F3] dark:bg-[#111] py-12 md:py-20 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <h2 className="font-sans text-section">
           {buildContent.titleRegular}
@@ -48,11 +48,11 @@ export function Build() {
               </div>
 
               <div
-                className={`relative md:w-[46%] md:min-h-[531px] -mt-10 md:mt-[30px] md:mb-[30px] mx-2 md:mx-0 bg-white rounded-[40px] p-6 md:p-10 flex flex-col gap-4 ${
+                className={`relative md:w-[46%] md:min-h-[531px] -mt-10 md:mt-[30px] md:mb-[30px] mx-2 md:mx-0 bg-white dark:bg-[#1E1E1E] rounded-[40px] p-6 md:p-10 flex flex-col gap-4 ${
                   i % 2 === 0 ? "md:ml-auto" : "md:mr-auto"
                 }`}
               >
-                <div className="self-start inline-flex items-center gap-3 rounded-full border border-black px-5 py-1.5">
+                <div className="self-start inline-flex items-center gap-3 rounded-full border border-black dark:border-white px-5 py-1.5">
                   <span className="text-base">{stage.badge}</span>
                   {/* Cinco segmentos: los cumplidos en dorado. Dice de un vistazo
                       en cual estas y que cada etapa se monta sobre las anteriores. */}
@@ -60,7 +60,7 @@ export function Build() {
                     {buildStages.map((_, s) => (
                       <span
                         key={s}
-                        className={`h-1.5 w-4 rounded-full ${s <= i ? "bg-brand" : "bg-black/15"}`}
+                        className={`h-1.5 w-4 rounded-full ${s <= i ? "bg-brand" : "bg-black/15 dark:bg-white/15"}`}
                       />
                     ))}
                   </span>

@@ -361,7 +361,8 @@ export const buildStages: BuildStage[] = [
       "Organiza la información de tu negocio en una plataforma propia. Administra productos, categorías, imágenes y contenido desde un panel diseñado para tu forma de trabajar.",
     includes:
       "Incluye: sitio web, catálogo digital, panel administrativo y gestión de contenido.",
-    price: "Desde S/ 2,420 + IGV - varía según complejidad",
+    price: "Desde S/ 895/mes + IGV",
+    priceNote: "2 cuotas mensuales · varía según complejidad",
     image: "/images/construimos-cms.jpeg",
     imageAlt: "Panel administrativo de productos en una laptop",
     detail: {
@@ -419,8 +420,8 @@ export const buildStages: BuildStage[] = [
       "Convierte tu plataforma en un canal de ventas. Facilita las compras, los pagos, las consultas y las solicitudes de cotización para conectar tu negocio con sus clientes.",
     includes:
       "Incluye: carrito de compras, pasarela de pagos, WhatsApp, formularios y gestión de prospectos.",
-    price: "Desde S/ 1,120 + IGV",
-    priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
+    price: "Desde S/ 1,290 + IGV",
+    priceNote: "Desde S/ 690 + IGV si ya implementaste la etapa anterior.",
     image: "/images/construimos-conexion-comercial.jpeg",
     imageAlt: "Tienda en línea y checkout móvil con pasarela de pagos",
     detail: {
@@ -483,7 +484,7 @@ export const buildStages: BuildStage[] = [
       "Reduce tareas repetitivas y optimiza la gestión de tu negocio. Conectamos tus herramientas y automatizamos procesos para que la información fluya y tu equipo pueda enfocarse en lo importante.",
     includes:
       "Incluye: notificaciones automáticas, seguimiento de prospectos, flujos de trabajo e integraciones con otras plataformas.",
-    price: "Desde S/ 420 + IGV - varía según complejidad",
+    price: "Desde S/ 790 + IGV - varía según complejidad",
     image: "/images/construimos-automatizacion.jpeg",
     imageAlt: "Panel de automatizaciones y flujos de trabajo en una laptop",
     detail: {
@@ -541,8 +542,8 @@ export const buildStages: BuildStage[] = [
       "Incorpora asistentes inteligentes que consultan la información de tu negocio, ayudan a tus clientes y facilitan el trabajo de tu equipo. Aprovecha la IA para brindar respuestas y agilizar tareas.",
     includes:
       "Incluye: asistentes de atención, búsqueda inteligente de productos y herramientas de apoyo para trabajadores.",
-    price: "Desde S/ 1,320 + IGV",
-    priceNote: "Desde S/ 620 + IGV si ya implementaste la etapa anterior.",
+    price: "Desde S/ 1,690 + IGV",
+    priceNote: "Desde S/ 790 + IGV si ya implementaste la etapa anterior.",
     image: "/images/construimos-ia.jpeg",
     imageAlt: "Asistente de IA consultando el catálogo del negocio en laptop y móvil",
     detail: {
@@ -600,8 +601,8 @@ export const buildStages: BuildStage[] = [
       "Transforma los datos de tu negocio en información útil para tomar mejores decisiones. Analiza tus ventas, consultas y comportamiento de tus clientes para identificar oportunidades de crecimiento.",
     includes:
       "Incluye: dashboards ejecutivos, indicadores comerciales, analítica web y reportes personalizados.",
-    price: "Desde S/ 900 + IGV",
-    priceNote: "Desde S/ 300 + IGV si ya implementaste etapas anteriores.",
+    price: "Desde S/ 1,290 + IGV",
+    priceNote: "Desde S/ 490 + IGV si ya implementaste etapas anteriores.",
     image: "/images/construimos-analitica.jpeg",
     imageAlt: "Dashboard de analítica ejecutiva en una laptop",
     detail: {
