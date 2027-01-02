@@ -1,14 +1,9 @@
 import Image from "next/image";
 import { projects, projectsContent, type Project } from "@/lib/content/landing";
 
-/* Las capturas son ~2:1 y la caja 423/319, asi que object-cover escala por ALTURA:
-   el ancho real pedido es ~1.5x el de la caja. El navegador solo mira el ancho del
-   layout, asi que los hints van inflados por ese factor; con los del layout pedia
-   una variante 1080w y la ampliaba (texto de los dashboards borroso). Mismo caso
-   que las etapas en build.tsx. */
-function Media({ project, sizes }: { project: Project; sizes: string }) {
+function Media({ project, sizes, className = "" }: { project: Project; sizes: string; className?: string }) {
   return (
-    <div className="relative aspect-[423/319] overflow-hidden rounded-[32px] md:rounded-[58px] bg-white/5">
+    <div className={`relative aspect-[423/319] overflow-hidden bg-white/5 ${className}`}>
       {project.image ? (
         <Image
           src={project.image}
@@ -16,7 +11,7 @@ function Media({ project, sizes }: { project: Project; sizes: string }) {
           fill
           quality={90}
           sizes={sizes}
-          className="object-cover object-top"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center text-white/40 text-sm">
@@ -27,26 +22,18 @@ function Media({ project, sizes }: { project: Project; sizes: string }) {
   );
 }
 
-function Meta({ project }: { project: Project }) {
+function TypeBadge({ project }: { project: Project }) {
   return (
-    <>
-      <div className="mt-2 flex items-center gap-2 text-label text-white/60">
-        <span>{project.type}</span>
-        {project.status && (
-          <span className="rounded-full border border-white/30 px-2 py-0.5">{project.status}</span>
-        )}
-      </div>
-      {project.url && (
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="self-end sm:self-start mt-6 text-body font-semibold border-b-[3px] border-brand pb-1 hover:text-brand transition-colors"
-        >
-          {projectsContent.cta}
-        </a>
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/80">
+        {project.type}
+      </span>
+      {project.status && (
+        <span className="rounded-full bg-brand/15 px-3 py-1 text-xs font-semibold text-brand">
+          {project.status}
+        </span>
       )}
-    </>
+    </div>
   );
 }
 
@@ -62,36 +49,82 @@ export function Projects() {
           <span className="font-bold">{projectsContent.titleStrong}</span>
         </h2>
 
-        <div className="mt-12 md:mt-16 flex flex-col gap-8 lg:gap-14">
-          <div className="bg-[#2F2F2F] rounded-[40px] p-7 md:p-12 grid md:grid-cols-2 gap-8 md:gap-12 md:items-center">
-            <Media project={featured} sizes="(min-width: 1200px) 764px, (min-width: 768px) 64vw, 116vw" />
-            <div className="flex flex-col">
-              <h3 className="text-title">{featured.client}</h3>
-              <Meta project={featured} />
+        <div className="mt-12 md:mt-16 flex flex-col gap-8 lg:gap-10">
+          {/* Featured — imagen dominante con overlay de texto */}
+          <a
+            href={featured.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block overflow-hidden rounded-[32px] md:rounded-[40px]"
+          >
+            <div className="relative aspect-[16/10] sm:aspect-[16/8] md:aspect-[16/7] overflow-hidden bg-[#2F2F2F]">
+              {featured.image && (
+                <Image
+                  src={featured.image}
+                  alt={featured.imageAlt ?? featured.client}
+                  fill
+                  quality={90}
+                  sizes="(min-width: 1200px) 1152px, (min-width: 768px) 90vw, 100vw"
+                  className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
             </div>
-          </div>
+            <div className="absolute inset-x-0 bottom-0 p-7 md:p-10 lg:p-12">
+              <TypeBadge project={featured} />
+              <h3 className="mt-3 text-title max-w-lg">{featured.client}</h3>
+              <p className="mt-2 text-note text-white/70 max-w-xl leading-relaxed line-clamp-2">
+                {featured.description}
+              </p>
+              <span className="inline-block mt-4 text-sm font-semibold text-brand border-b-2 border-brand pb-0.5 group-hover:text-white group-hover:border-white transition-colors">
+                {projectsContent.cta} →
+              </span>
+            </div>
+          </a>
 
+          {/* Resto — tarjetas verticales con imagen arriba */}
           {rest.length > 0 && (
-            /* Mismo carril que las etapas: apiladas eran 824px de scroll. */
             <div
               tabIndex={0}
               aria-label="Más clientes"
-              className="carril-snap flex items-start snap-x snap-mandatory gap-4 overflow-x-auto md:grid md:grid-cols-2 md:items-stretch md:gap-8 lg:gap-14 md:overflow-visible"
+              className="carril-snap flex items-start snap-x snap-mandatory gap-4 overflow-x-auto md:grid md:grid-cols-2 md:items-stretch md:gap-8 lg:gap-10 md:overflow-visible"
             >
-              {rest.map((project) => (
-                <div
-                  key={project.client}
-                  className="w-[88%] shrink-0 snap-start md:w-auto bg-[#2F2F2F] rounded-[40px] p-7 md:px-[11.5%] md:pt-[8%] md:pb-10 flex flex-col"
-                >
-                  <Media project={project} sizes="(min-width: 1200px) 640px, (min-width: 768px) 55vw, 100vw" />
-                  <h3 className="mt-6 text-title">
-                    {project.client}
-                  </h3>
-                  <div className="mt-auto flex flex-col">
-                    <Meta project={project} />
-                  </div>
-                </div>
-              ))}
+              {rest.map((project) => {
+                const Wrapper = project.url ? "a" : "div";
+                const linkProps = project.url
+                  ? { href: project.url, target: "_blank" as const, rel: "noopener noreferrer" }
+                  : {};
+                return (
+                  <Wrapper
+                    key={project.client}
+                    {...linkProps}
+                    className="group w-[88%] shrink-0 snap-start md:w-auto overflow-hidden rounded-[32px] md:rounded-[40px] bg-[#2F2F2F] flex flex-col"
+                  >
+                    <Media
+                      project={project}
+                      sizes="(min-width: 1200px) 640px, (min-width: 768px) 55vw, 100vw"
+                      className="rounded-none"
+                    />
+                    <div className="flex flex-col flex-1 p-7 md:p-8">
+                      <TypeBadge project={project} />
+                      <h3 className="mt-3 text-subtitle font-bold">{project.client}</h3>
+                      <p className="mt-2 text-sm text-white/60 leading-relaxed line-clamp-3">
+                        {project.description}
+                      </p>
+                      {project.url && (
+                        <span className="self-start mt-auto pt-5 text-sm font-semibold text-brand border-b-2 border-brand pb-0.5 group-hover:text-white group-hover:border-white transition-colors">
+                          {projectsContent.cta} →
+                        </span>
+                      )}
+                      {!project.url && project.status && (
+                        <span className="self-start mt-auto pt-5 text-sm font-medium text-white/40">
+                          Próximamente disponible
+                        </span>
+                      )}
+                    </div>
+                  </Wrapper>
+                );
+              })}
             </div>
           )}
         </div>

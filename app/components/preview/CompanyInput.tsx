@@ -7,14 +7,12 @@ interface CompanyInputProps {
 
 export default function CompanyInput({ value, onChange }: CompanyInputProps) {
   return (
-    <div className="space-y-3 sm:space-y-4">
-      <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
-          <span className="text-blue-400 font-semibold text-xs sm:text-sm">3</span>
-        </div>
+    <div>
+      <div className="flex items-center gap-2.5 mb-4 sm:mb-5">
+        <span className="flex items-center justify-center w-6 h-6 rounded-full bg-brand text-[11px] font-bold text-black">3</span>
         <div>
-          <h2 className="text-base sm:text-lg font-medium text-white">Nombre de tu empresa</h2>
-          <p className="text-xs sm:text-sm text-gray-400">Aparecerá en el diseño</p>
+          <h2 className="text-sm sm:text-[15px] font-semibold text-white">Nombre de tu empresa</h2>
+          <p className="text-xs text-white/40">Aparecerá en el diseño</p>
         </div>
       </div>
 
@@ -26,23 +24,23 @@ export default function CompanyInput({ value, onChange }: CompanyInputProps) {
           placeholder="Ej: Mi Restaurante"
           maxLength={40}
           className="
-            w-full px-3 sm:px-4 py-3 sm:py-3.5 rounded-lg sm:rounded-xl border-2 border-gray-700 bg-gray-800
-            text-white text-sm sm:text-base placeholder:text-gray-500
-            focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10
+            w-full px-3.5 sm:px-4 py-3 rounded-xl border border-white/15 bg-white/10
+            text-white text-sm placeholder:text-white/30
+            focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/10
             transition-all duration-200
           "
         />
-        <div className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[10px] sm:text-xs text-gray-500">
+        <div className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-[10px] sm:text-xs text-white/25">
           {value.length}/40
         </div>
       </div>
 
       {value.length > 0 && (
-        <p className="text-xs sm:text-sm text-gray-400 flex items-center gap-1.5 sm:gap-2">
-          <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-green-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <p className="mt-2.5 text-xs text-white/50 flex items-center gap-1.5">
+          <svg className="w-3.5 h-3.5 text-green-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
-          <span className="truncate">Se mostrará como: <span className="font-medium text-gray-200">{value}</span></span>
+          <span className="truncate">Se mostrará como: <span className="font-medium text-white">{value}</span></span>
         </p>
       )}
     </div>

@@ -34,7 +34,7 @@ export default async function EtapaPage({ params }: Params) {
     <>
       <Header />
       <main className="pt-16">
-        <section className="bg-[#F3F3F3] px-4 sm:px-6 py-16 md:py-20">
+        <section className="bg-[#F3F3F3] dark:bg-[#111] px-4 sm:px-6 py-16 md:py-20">
           <div className="mx-auto max-w-6xl">
             <Link
               href="/#construimos"
@@ -45,15 +45,15 @@ export default async function EtapaPage({ params }: Params) {
 
             <div className="mt-8 grid md:grid-cols-2 gap-10 md:gap-16 md:items-center">
               <div className="flex flex-col gap-5">
-                <span className="self-start rounded-full border border-black px-5 py-1.5 text-base">
+                <span className="self-start rounded-full border border-black dark:border-white px-5 py-1.5 text-base dark:text-white">
                   {stage.badge}
                 </span>
-                <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight">
+                <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight dark:text-white">
                   {stage.title}
                 </h1>
-                <p className="text-lg leading-relaxed">{stage.description}</p>
+                <p className="text-lg leading-relaxed dark:text-gray-300">{stage.description}</p>
                 <div>
-                  <p className="text-lg font-bold">{stage.price}</p>
+                  <p className="text-lg font-bold dark:text-white">{stage.price}</p>
                   {stage.priceNote && (
                     <p className="mt-1 leading-relaxed text-muted-foreground">{stage.priceNote}</p>
                   )}
